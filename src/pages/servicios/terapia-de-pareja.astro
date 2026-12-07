@@ -16,6 +16,7 @@ import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import { contactHref, ctaLabel, email } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
+import { serviceSchema } from "../../lib/schema";
 
 const title = "Terapia de pareja en Pamplona y online | Inala Psicoterapia";
 
@@ -119,9 +120,19 @@ const faqs = [
 			"El éxito de la terapia no se define únicamente por continuar juntos a toda costa, sino por alcanzar claridad, coherencia y paz. Si a lo largo del proceso descubrís que el camino más saludable es la separación, os acompaño para que se desarrolle de manera consciente, respetuosa y cuidando el bienestar común y el de vuestros hijos si los hubiera.",
 	},
 ];
+
+const schema = [
+	serviceSchema("/servicios/terapia-de-pareja/", description, Astro.site ?? Astro.url),
+];
 ---
 
-<Layout title={title} description={description} image={heroImage} heroFont>
+<Layout
+	title={title}
+	description={description}
+	schema={schema}
+	image={heroImage}
+	heroFont
+>
 	<PageHero
 		size="display"
 		accent

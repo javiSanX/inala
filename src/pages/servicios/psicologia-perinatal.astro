@@ -16,6 +16,7 @@ import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import { contactHref, ctaLabel, email } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
+import { serviceSchema } from "../../lib/schema";
 
 const title = "Psicología perinatal y crianza en Pamplona | Inala";
 
@@ -120,9 +121,19 @@ const faqs = [
 			"No. Respeto los valores de cada familia. Mi objetivo es ayudaros a entender mejor a vuestros hijos y a vosotros mismos, para que encontréis vuestra propia forma de educar, sin juicios.",
 	},
 ];
+
+const schema = [
+	serviceSchema("/servicios/psicologia-perinatal/", description, Astro.site ?? Astro.url),
+];
 ---
 
-<Layout title={title} description={description} image={heroImage} heroFont>
+<Layout
+	title={title}
+	description={description}
+	schema={schema}
+	image={heroImage}
+	heroFont
+>
 	<PageHero
 		size="display"
 		accent

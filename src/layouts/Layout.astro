@@ -37,6 +37,8 @@ interface Props {
 	type?: "website" | "article";
 	/** Extra JSON-LD nodes for this page, such as a blog post. */
 	schema?: Record<string, unknown>[];
+	/** schema.org type of the page node: about, contact and listing pages say so. */
+	pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
 	/** Preload the hero face (Cormorant); only pages with a display PageHero use it. */
 	heroFont?: boolean;
 }
@@ -48,6 +50,7 @@ const {
 	image = practiceImage,
 	type = "website",
 	schema = [],
+	pageType = "WebPage",
 	heroFont = false,
 } = Astro.props;
 
@@ -93,6 +96,22 @@ const structuredData = {
 			url: home,
 			name: siteName,
 			inLanguage: "es-ES",
+			publisher: { "@id": `${home}#consulta` },
+		},
+		{
+			"@type": pageType,
+			"@id": `${canonicalUrl}#webpage`,
+			url: canonicalUrl,
+			name: title,
+			description,
+			inLanguage: "es-ES",
+			isPartOf: { "@id": `${home}#web` },
+			primaryImageOfPage: { "@type": "ImageObject", url: previewUrl },
+			// The about page presents the therapist; contact and home, the practice.
+			...(pageType === "AboutPage" && { mainEntity: { "@id": `${home}#maria` } }),
+			...((pageType === "ContactPage" || canonicalUrl === home) && {
+				about: { "@id": `${home}#consulta` },
+			}),
 		},
 		{
 			"@type": "MedicalBusiness",

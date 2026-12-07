@@ -73,6 +73,7 @@ const schema = [
 				: { "@type": "Person", name: author },
 		publisher: { "@id": `${home}#consulta` },
 		mainEntityOfPage: new URL(Astro.url.pathname, site).href,
+		isPartOf: { "@id": `${home}blog/#blog` },
 		...(schemaImage && { image: schemaImage }),
 	},
 ];

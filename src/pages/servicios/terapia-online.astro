@@ -25,6 +25,7 @@ import {
 	whatsappUrl,
 } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
+import { serviceSchema } from "../../lib/schema";
 
 const title = "Terapia online por videollamada | Inala Psicoterapia";
 
@@ -136,9 +137,18 @@ const faqs = [
 			"Sí. Puedes alternar sesiones online con sesiones en mi consulta de la calle María Lacunza, en Pamplona, según te encaje en cada momento.",
 	},
 ];
+
+const schema = [
+	serviceSchema("/servicios/terapia-online/", description, Astro.site ?? Astro.url),
+];
 ---
 
-<Layout title={title} description={description} image={heroImage}>
+<Layout
+	title={title}
+	description={description}
+	schema={schema}
+	image={heroImage}
+>
 	<PageHero
 		size="display"
 		accent

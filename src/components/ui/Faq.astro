@@ -14,6 +14,20 @@ interface Props {
 }
 
 const { items, class: className } = Astro.props;
+
+// The same questions as FAQPage JSON-LD; answers drop their inline markup.
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: items.map((item) => ({
+		"@type": "Question",
+		name: item.question,
+		acceptedAnswer: {
+			"@type": "Answer",
+			text: item.answer.replace(/<[^>]+>/g, "").trim(),
+		},
+	})),
+};
 ---
 
 <!-- Native <details>: every answer is in the HTML and readable without JavaScript. -->
@@ -34,3 +48,4 @@ const { items, class: className } = Astro.props;
 		))
 	}
 </div>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />

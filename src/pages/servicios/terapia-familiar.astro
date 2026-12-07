@@ -16,6 +16,7 @@ import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import { contactHref, ctaLabel, email } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
+import { serviceSchema } from "../../lib/schema";
 
 const title = "Terapia familiar en Pamplona y online | Inala Psicoterapia";
 
@@ -121,9 +122,19 @@ const faqs = [
 			"No. La terapia no es un juicio moral ni busca etiquetar quién es «buen» o «mal» progenitor. Parto del respeto hacia vuestra historia familiar y trabajamos juntos para identificar qué pautas están funcionando y cuáles necesitan ser renovadas.",
 	},
 ];
+
+const schema = [
+	serviceSchema("/servicios/terapia-familiar/", description, Astro.site ?? Astro.url),
+];
 ---
 
-<Layout title={title} description={description} image={heroImage} heroFont>
+<Layout
+	title={title}
+	description={description}
+	schema={schema}
+	image={heroImage}
+	heroFont
+>
 	<PageHero
 		size="display"
 		accent
