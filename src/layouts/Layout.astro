@@ -228,8 +228,14 @@ const structuredData = {
 		</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalUrl} />
-		{noindex && <meta name="robots" content="noindex,nofollow" />}
+		{/* A noindex page (404) gets no canonical: it would point at a URL that never serves 200. */}
+		{
+			noindex ? (
+				<meta name="robots" content="noindex,nofollow" />
+			) : (
+				<link rel="canonical" href={canonicalUrl} />
+			)
+		}
 		<meta property="og:type" content={type} />
 		<meta property="og:locale" content="es_ES" />
 		<meta property="og:site_name" content={siteName} />
