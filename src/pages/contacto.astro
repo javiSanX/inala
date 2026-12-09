@@ -375,32 +375,6 @@ const faqs = [
 							>.</label
 						>
 					</div>
-					<!-- Shown after the server answers: data-state picks the success or error text -->
-					<div
-						id="booking-confirmation-banner"
-						class="group flex items-start gap-3 rounded-field bg-mist p-5 transition-[opacity,translate] duration-250 ease-out starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0"
-						data-state="success"
-						hidden
-						role="status"
-						tabindex="-1"
-					>
-						<Icon name="mail" class="mt-0.5 text-teal" />
-						<div class="group-data-[state=error]:hidden">
-							<p class="text-small font-semibold text-ink">He recibido tu mensaje</p>
-							<p class="text-small text-ink-muted">
-								Te responderé en un plazo {replyTime} para acordar día, hora y
-								modalidad.
-							</p>
-						</div>
-						<div class="hidden group-data-[state=error]:block">
-							<p class="text-small font-semibold text-ink">
-								No se ha podido enviar el mensaje
-							</p>
-							<p class="text-small text-ink-muted">
-								Inténtalo de nuevo en unos minutos o escríbeme directamente a {email}.
-							</p>
-						</div>
-					</div>
 					<div class="flex flex-col gap-3">
 						<button
 							class:list={[buttonClass(), "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start"]}
@@ -517,6 +491,50 @@ const faqs = [
 			<Button href="#formulario" variant="inverse-outline">Ir al formulario</Button>
 		</Fragment>
 	</CtaBand>
+
+	<!-- Form result toast. The live region stays in the DOM so screen readers
+	     announce the card when it appears; data-state picks the text. -->
+	<div
+		class="pointer-events-none fixed inset-x-4 bottom-4 z-60 flex justify-center sm:inset-x-6 sm:bottom-6 sm:justify-end"
+		role="status"
+	>
+		<div
+			id="booking-toast"
+			class="group pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-frame border border-line bg-white p-5 shadow-float transition-[opacity,translate] duration-400 ease-out not-data-open:translate-y-[calc(100%+1.5rem)] not-data-open:opacity-0 motion-reduce:not-data-open:translate-y-0"
+			data-state="success"
+			hidden
+		>
+			<span
+				class="grid size-9 shrink-0 place-items-center rounded-full bg-mist text-teal group-data-[state=error]:bg-error-soft group-data-[state=error]:text-error"
+			>
+				<Icon name="check" class="group-data-[state=error]:hidden" />
+				<Icon name="info" class="hidden group-data-[state=error]:block" />
+			</span>
+			<div class="flex-1 pt-1 group-data-[state=error]:hidden">
+				<p class="text-small font-semibold text-ink">He recibido tu mensaje</p>
+				<p class="text-small text-ink-muted">
+					Te responderé en un plazo {replyTime} para acordar día, hora y
+					modalidad.
+				</p>
+			</div>
+			<div class="hidden flex-1 pt-1 group-data-[state=error]:block">
+				<p class="text-small font-semibold text-ink">
+					No se ha podido enviar el mensaje
+				</p>
+				<p class="text-small text-ink-muted">
+					Inténtalo de nuevo en unos minutos o escríbeme directamente a {email}.
+				</p>
+			</div>
+			<button
+				class="-mt-1.5 -mr-1.5 grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink-soft transition-[background-color,color] duration-200 hover-fine:bg-mist hover-fine:text-ink"
+				data-toast-close
+				type="button"
+				aria-label="Cerrar aviso"
+			>
+				<Icon name="close" />
+			</button>
+		</div>
+	</div>
 </Layout>
 
 <script>
@@ -526,18 +544,63 @@ const faqs = [
 	// The form posts to the sendData action (serverless on Vercel), which mails
 	// the request to the practice and a confirmation to the visitor, as on main.
 	const form = document.querySelector<HTMLFormElement>("#contact-booking-form");
-	const banner = document.querySelector<HTMLElement>(
-		"#booking-confirmation-banner",
-	);
+	const toast = document.querySelector<HTMLElement>("#booking-toast");
 	const submit = form?.querySelector<HTMLButtonElement>("button[type=submit]");
 	const submitLabel = submit?.querySelector<HTMLElement>("[data-label]");
+
+	// Toast: data-open drives a CSS transition, so a second submit retargets
+	// it instead of restarting. Success closes itself after a while; errors
+	// stay until dismissed, since they ask the visitor to do something.
+	const AUTO_CLOSE_MS = 7000;
+	let closeTimer: number | undefined;
+	const stopTimer = () => window.clearTimeout(closeTimer);
+	const startTimer = () => {
+		stopTimer();
+		if (toast?.dataset.state === "success") {
+			closeTimer = window.setTimeout(closeToast, AUTO_CLOSE_MS);
+		}
+	};
+	function closeToast() {
+		if (!toast || !("open" in toast.dataset)) return;
+		stopTimer();
+		if (toast.contains(document.activeElement)) submit?.focus();
+		delete toast.dataset.open;
+	}
+	// Leave the accessibility tree once the exit has finished. The target check
+	// skips transitions that bubble up from the close button.
+	toast?.addEventListener("transitionend", (event) => {
+		if (event.target === toast && !("open" in toast.dataset)) {
+			toast.hidden = true;
+		}
+	});
+	function openToast(state: "success" | "error") {
+		if (!toast) return;
+		toast.dataset.state = state;
+		toast.hidden = false;
+		// Commit the closed position before opening, so the entrance transitions.
+		toast.getBoundingClientRect();
+		toast.dataset.open = "";
+		startTimer();
+	}
+	toast
+		?.querySelector("[data-toast-close]")
+		?.addEventListener("click", closeToast);
+	toast?.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") closeToast();
+	});
+	// Pause while the visitor is reading or interacting with it (WCAG 2.2.1).
+	toast?.addEventListener("pointerenter", stopTimer);
+	toast?.addEventListener("pointerleave", startTimer);
+	toast?.addEventListener("focusin", stopTimer);
+	toast?.addEventListener("focusout", startTimer);
+
 	form?.addEventListener("submit", async (event) => {
 		event.preventDefault();
 		if (!submit || submit.disabled) return;
 		const idleLabel = submitLabel?.textContent ?? "";
 		submit.disabled = true;
 		if (submitLabel) submitLabel.textContent = "Enviando…";
-		if (banner) banner.hidden = true;
+		closeToast();
 		let ok = false;
 		try {
 			const { error } = await actions.sendData(new FormData(form));
@@ -551,11 +614,7 @@ const faqs = [
 		}
 		submit.disabled = false;
 		if (submitLabel) submitLabel.textContent = idleLabel;
-		if (banner) {
-			banner.dataset.state = ok ? "success" : "error";
-			banner.hidden = false;
-			banner.focus();
-		}
+		openToast(ok ? "success" : "error");
 	});
 	for (const button of document.querySelectorAll<HTMLButtonElement>(
 		".copy-email",
