@@ -1,6 +1,7 @@
 ---
 import { Font, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import ogDefaultImage from "../assets/brand/og-default.png";
 import practiceImage from "../assets/images/oficina.webp";
 import CookieBanner from "../components/CookieBanner.astro";
 import Footer from "../components/Footer.astro";
@@ -32,7 +33,7 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
-	/** Image for link previews; defaults to the photo of the practice. */
+	/** Image for link previews; defaults to the brand card (og-default.png). */
 	image?: ImageMetadata;
 	type?: "website" | "article";
 	/** Extra JSON-LD nodes for this page, such as a blog post. */
@@ -47,7 +48,7 @@ const {
 	title,
 	description,
 	noindex = false,
-	image = practiceImage,
+	image = ogDefaultImage,
 	type = "website",
 	schema = [],
 	pageType = "WebPage",
