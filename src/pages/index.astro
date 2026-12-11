@@ -219,6 +219,8 @@ const arrow =
 ---
 
 <Layout title={title} description={description} heroFont>
+	<!-- The hero poster is the LCP element; the video's poster attribute is found too late. -->
+	<link slot="head" rel="preload" as="image" href={heroPoster.src} fetchpriority="high" />
 	<HeroIntro />
 	<PageHero
 		size="display"

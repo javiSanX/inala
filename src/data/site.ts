@@ -38,6 +38,11 @@ export const postalAddress = {
 	addressLocality: "Pamplona",
 	addressCountry: "ES",
 };
+// Coordinates of the practice, given by the owner from its Google Maps pin.
+export const geo = {
+	latitude: 42.80589973152236,
+	longitude: -1.6246779537485916,
+};
 
 // Opening hours, as listed on the Google Business Profile. `spec` feeds the structured data.
 interface OpeningHours {

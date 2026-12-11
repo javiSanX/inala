@@ -9,10 +9,10 @@ import Header from "../components/Header.astro";
 import {
 	googleAnalyticsMeasurementID,
 	googleSiteVerification,
-	googleTagManagerID,
 } from "../data/analytics";
 import {
 	email,
+	geo,
 	googleBusinessUrl,
 	healthCenterRegistry,
 	instagramUrl,
@@ -124,6 +124,7 @@ const structuredData = {
 			email,
 			telephone: whatsappNumber.replaceAll(" ", ""),
 			address: { "@type": "PostalAddress", ...postalAddress },
+			geo: { "@type": "GeoCoordinates", ...geo },
 			hasMap: googleBusinessUrl,
 			identifier: {
 				"@type": "PropertyValue",
@@ -219,14 +220,6 @@ const structuredData = {
 				/>
 			)
 		}
-		<!-- Google Tag Manager -->
-		<script is:inline define:vars={{ gtmId: googleTagManagerID }}>
-			window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-			const gtm = document.createElement("script");
-			gtm.async = true;
-			gtm.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
-			document.head.appendChild(gtm);
-		</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{/* A noindex page (404) gets no canonical: it would point at a URL that never serves 200. */}
@@ -264,6 +257,8 @@ const structuredData = {
 			preload={heroFont ? [{ style: "normal" }] : false}
 		/>
 		<Font cssVariable="--font-synonym" preload />
+		{/* Page-specific head tags, such as a preload for the page's LCP image. */}
+		<slot name="head" />
 		<meta name="generator" content={Astro.generator} />
 		{
 			!noindex && (
@@ -276,14 +271,6 @@ const structuredData = {
 		}
 	</head>
 	<body class="min-h-dvh bg-paper text-ink">
-		<noscript
-			><iframe
-				src={`https://www.googletagmanager.com/ns.html?id=${googleTagManagerID}`}
-				title="Google Tag Manager"
-				height="0"
-				width="0"
-				style="display:none;visibility:hidden"></iframe></noscript
-		>
 		<a
 			href="#contenido"
 			class="fixed left-4 top-3 z-60 -translate-y-20 rounded-full bg-teal px-5 py-3 text-small font-semibold text-white focus:translate-y-0"

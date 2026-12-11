@@ -1,7 +1,8 @@
-// Contact events for Google Tag Manager. Each click on a contact link pushes a
-// named event to the dataLayer; GTM decides what to send, and Consent Mode
-// keeps Analytics cookieless until the visitor accepts. No personal data and
-// no service choice are pushed: only which channel was used.
+// Contact events for Google Analytics. Each click on a contact link sends a
+// named GA4 event through gtag; Consent Mode keeps Analytics cookieless until
+// the visitor accepts, and without a measurement ID gtag is never loaded, so the
+// call is queued and dropped. No personal data and no service choice are sent:
+// only which channel was used.
 const channels: [test: (href: string) => boolean, event: string][] = [
 	[(href) => href.startsWith("https://wa.me/"), "whatsapp_click"],
 	[(href) => href.startsWith("tel:"), "phone_click"],
@@ -10,8 +11,7 @@ const channels: [test: (href: string) => boolean, event: string][] = [
 ];
 
 export function track(event: string) {
-	window.dataLayer = window.dataLayer || [];
-	window.dataLayer.push({ event });
+	window.gtag?.("event", event);
 }
 
 document.addEventListener("click", (event) => {
