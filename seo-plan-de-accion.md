@@ -61,17 +61,23 @@ Con esto, en GA4 se puede ver qué páginas y qué búsquedas traen personas que
 
 Objetivo: pasar de 4 a 15–20 reseñas, poco a poco. La frecuencia también cuenta.
 
-**Enlace para pedir reseñas:** en el panel de Google Business Profile, «Pedir reseñas» → copiar enlace.
+**Enlace para pedir reseñas:** `inala.es/resena`. Lleva directamente al formulario de reseña de la ficha de Google (redirección 302 en `astro.config.mjs` y `vercel.json`; el enlace original de Google está en `googleReviewUrl`, en `src/data/site.ts`). Usa siempre el enlace corto: si Google cambia el suyo, solo hay que actualizar la redirección y los mensajes y el QR ya impresos siguen funcionando.
+
+**El flujo, paso a paso:**
+1. Al terminar un taller o al cerrar un proceso de terapia que ha ido bien, envía el mensaje que corresponda (abajo) por WhatsApp o email, uno a uno, nunca en masa.
+2. En los talleres, puedes además mostrar el QR de `inala.es/resena` (`materiales/resenas/qr-resena.svg`, QR estático) en la última diapositiva o en una tarjeta impresa. Imprímelo a 3 cm de lado como mínimo y sin recortar el margen blanco. No lo pongas en la sala de espera ni en la consulta: allí lo verían personas en mitad de un proceso.
+3. Envía a todo el mundo el mismo enlace. No hagas una pregunta previa («¿te ha gustado?») que mande a Google solo a quien responde que sí: Google lo prohíbe y puede retirar reseñas.
+4. Una vez al mes, revisa las reseñas nuevas en la ficha y respóndelas (ver «Cómo responder»).
 
 **A quién pedírselas:** a personas que han terminado un taller o un proceso y se han ido contentas. Nunca en mitad de una terapia ni en un momento delicado. Los talleres son la mejor fuente: quien los hace no suele tener reparo en decirlo públicamente.
 
 **Mensaje para participantes de un taller** (WhatsApp o email):
 
-> Hola, [nombre]. Gracias por participar en el taller de [tema]. Si te resultó útil y te apetece, una reseña en Google ayuda a que otras personas lo encuentren: [enlace]. Sin ningún compromiso. ¡Un abrazo!
+> Hola, [nombre]. Gracias por participar en el taller de [tema]. Si te resultó útil y te apetece, una reseña en Google ayuda a que otras personas lo encuentren: inala.es/resena. Sin ningún compromiso. ¡Un abrazo!
 
 **Mensaje al cerrar un proceso de terapia** (solo si la persona ha mostrado que está contenta):
 
-> Hola, [nombre]. Ha sido un placer acompañarte. Si en algún momento te apetece compartir tu experiencia, una reseña en Google ayuda a que otras personas se animen a dar el paso: [enlace]. Por supuesto, es totalmente opcional, y puedes firmarla solo con tus iniciales.
+> Hola, [nombre]. Ha sido un placer acompañarte. Si en algún momento te apetece compartir tu experiencia, una reseña en Google ayuda a que otras personas se animen a dar el paso: inala.es/resena. Por supuesto, es totalmente opcional, y puedes firmarla solo con tus iniciales.
 
 **Lo que no se puede hacer:**
 - Ofrecer nada a cambio, como un descuento o una sesión.

@@ -14,6 +14,10 @@ export const instagramUrl = "https://www.instagram.com/inala_psicoterapia/";
 // health authorisation (Resolución 857/2025).
 export const googleBusinessUrl =
 	"https://maps.google.com/?cid=8408552270441370446";
+// Review form of the same profile («Pedir reseñas» link in the GBP panel).
+// Shared through the short link /resena/ (redirect in astro.config.mjs and
+// vercel.json), which is also what the printed QR encodes.
+export const googleReviewUrl = "https://g.page/r/CU5T9lK9LbF0EBM/review";
 export const therapistName = "María Sánchez";
 // As written in the Colegio register (see licenseRegistryUrl).
 export const licenseNumber = "N-02300";

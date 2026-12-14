@@ -52,6 +52,11 @@
 			"source": "/pol%C3%ADtica-de-privacidad",
 			"destination": "/politica-de-privacidad/",
 			"statusCode": 301
+		},
+		{
+			"source": "/resena",
+			"destination": "https://g.page/r/CU5T9lK9LbF0EBM/review",
+			"statusCode": 302
 		}
 	],
 	"headers": [

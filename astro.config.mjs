@@ -60,6 +60,12 @@ export default defineConfig({
 		"/blog/navegar_en_la_nueva_realidad": "/blog/navegar-en-la-nueva-realidad/",
 		// The privacy page URL had an accent; the accent-free slug replaces it.
 		"/política-de-privacidad": "/politica-de-privacidad/",
+		// Short link to the Google review form (googleReviewUrl in src/data/site.ts),
+		// shared in messages and printed as a QR. Temporary, so the target can change.
+		"/resena": {
+			status: 302,
+			destination: "https://g.page/r/CU5T9lK9LbF0EBM/review",
+		},
 	},
 	// Self-hosted faces (Fontshare, ITF Free Font License): Gambetta for headings,
 	// Synonym for text. Files are served unmodified, as the licence requires.
