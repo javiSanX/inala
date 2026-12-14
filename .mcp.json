@@ -1,14 +1,10 @@
 {
 	"mcpServers": {
 		"playwright": {
-			"command": "bunx",
+			"command": "sh",
 			"args": [
-				"@playwright/mcp@0.0.83",
-				"--headless",
-				"--isolated",
-				"--ignore-https-errors",
-				"--output-dir",
-				".playwright-mcp"
+				"-c",
+				"PATH=\"$HOME/.bun/bin:$PATH\" exec bunx @playwright/mcp@0.0.83 --headless --isolated --ignore-https-errors --output-dir .playwright-mcp"
 			]
 		}
 	}
