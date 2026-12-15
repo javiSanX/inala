@@ -55,6 +55,8 @@ const date = pubDate.toLocaleDateString("es-ES", {
 // Article data for search engines, taken from the post itself.
 const site = Astro.site ?? Astro.url;
 const home = new URL("/", site).href;
+const blogUrl = new URL("/blog/", site).href;
+const blogId = `${blogUrl}#blog`;
 const schemaImage = image
 	? new URL((await getImage({ src: image, width: 1200 })).src, site).href
 	: undefined;
@@ -73,8 +75,16 @@ const schema = [
 				: { "@type": "Person", name: author },
 		publisher: { "@id": `${home}#consulta` },
 		mainEntityOfPage: new URL(Astro.url.pathname, site).href,
-		isPartOf: { "@id": `${home}blog/#blog` },
+		isPartOf: { "@id": blogId },
 		...(schemaImage && { image: schemaImage }),
+	},
+	// Minimal copy of the blog node (full one on /blog/), so isPartOf resolves on this page too.
+	{
+		"@type": "Blog",
+		"@id": blogId,
+		name: "Blog de psicología",
+		url: blogUrl,
+		publisher: { "@id": `${home}#consulta` },
 	},
 ];
 ---

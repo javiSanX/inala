@@ -1,5 +1,6 @@
 ---
 title: 'Terapia de pareja online'
+seoTitle: 'Terapia de pareja online: cómo funciona y a quién ayuda'
 subtitle: 'Cuándo tiene sentido, qué ventajas tiene y cómo funciona la terapia de pareja por videollamada.'
 pubDate: 2025-11-01T10:30:00.000Z
 author: María Sánchez

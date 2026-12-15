@@ -154,7 +154,19 @@ const structuredData = {
 				propertyID: "Nº de colegiada",
 				value: licenseNumber,
 			},
-			sameAs: [licenseRegistryUrl],
+			// The register link is a search result, not a profile, so it backs the
+			// credential instead of sameAs.
+			hasCredential: {
+				"@type": "EducationalOccupationalCredential",
+				credentialCategory: "Colegiación profesional",
+				identifier: licenseNumber,
+				url: licenseRegistryUrl,
+				recognizedBy: {
+					"@type": "Organization",
+					name: "Colegio Oficial de la Psicología de Navarra",
+					url: "https://www.colpsinavarra.org/",
+				},
+			},
 			alumniOf: schools.map((name) => ({
 				"@type": "EducationalOrganization",
 				name,
