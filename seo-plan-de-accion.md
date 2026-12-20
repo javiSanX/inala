@@ -25,37 +25,69 @@ La web usa ya la dirección de la autorización sanitaria (Resolución 857/2025,
 - [ ] **Cabeceras de seguridad:** comprobar en https://securityheaders.com que salen HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` y `Permissions-Policy`.
 - [ ] **Compartir un enlace** de un servicio y de Sobre mí por WhatsApp: cada página debe mostrar su propia imagen.
 
-## 2. Medir contactos en Google Tag Manager
+## 2. Medir visitas, contactos y citas (GA4 + Search Console)
 
-La web ya envía estos eventos al `dataLayer`. No incluyen datos personales ni el servicio elegido:
+La web carga Google Analytics 4 directamente (gtag.js), **sin Google Tag Manager**: el contenedor `GTM-W39Z2VCV` estaba vacío y solo añadía peso. No hace falta GTM para nada de lo que sigue. Si algún día se añaden píxeles de anuncios (Meta, Google Ads con remarketing), habrá que revisar el aviso de cookies antes.
 
-| Evento | Cuándo se dispara |
-| --- | --- |
-| `whatsapp_click` | Clic en cualquier enlace de WhatsApp |
-| `phone_click` | Clic en el teléfono |
-| `email_click` | Clic en un enlace de email |
-| `directions_click` | Clic en «Ver la ubicación en Google Maps» |
-| `contact_form_submit` | Envío correcto del formulario de Contacto (solo cuando el mensaje se ha enviado) |
+Ningún evento lleva datos personales ni el servicio elegido en el formulario (es información de salud). Solo se envía qué canal o botón se ha usado y dónde estaba.
 
-### Antes de empezar: evitar contar dos veces
+### Paso 0: activar la medición
 
-Hay dos formas de cargar Google Analytics y conviene usar solo una:
+1. **Vercel → Settings → Environment Variables:** `PUBLIC_GA_TRACKING_ID` = tu ID `G-…` (entorno *Production*). Sin esta variable la web no carga Analytics. Después, vuelve a desplegar.
+2. **GA4 → Administrar → Flujos de datos → Web → Medición mejorada:** déjala activa (páginas vistas, scroll, clics salientes, búsquedas). Desactiva **«Interacciones con formularios»**: el formulario ya envía sus propios eventos y la medición automática los contaría mal.
+3. **GA4 → Administrar → Vinculaciones de productos → Search Console:** vincula la propiedad `inala.es`. Así aparecen en GA4 las búsquedas de Google que traen visitas (informe *Search Console → Consultas*).
 
-- **A través de GTM (recomendado):** si el contenedor `GTM-W39Z2VCV` ya tiene una etiqueta «Etiqueta de Google» con tu ID `G-…`, deja **vacía** la variable `PUBLIC_GA_TRACKING_ID` en Vercel.
-- **Desde la web:** si el contenedor no tiene esa etiqueta y prefieres no crearla, rellena `PUBLIC_GA_TRACKING_ID` en Vercel. En ese caso, en el paso 3 de abajo pon tu ID `G-…` directamente en cada etiqueta de evento.
+### Eventos que envía la web
 
-### Pasos en GTM (tagmanager.google.com)
+| Evento | Cuándo se dispara | Parámetros |
+| --- | --- | --- |
+| `generate_lead` | **Cualquier contacto**: envío correcto del formulario o clic en WhatsApp, teléfono o email | `lead_channel`: `form`, `whatsapp`, `phone`, `email` |
+| `contact_form_submit` | El formulario se ha enviado bien | — |
+| `contact_form_start` | La persona empieza a rellenar el formulario (una vez por visita a la página) | — |
+| `contact_form_invalid` | Intenta enviar con un campo obligatorio vacío o mal escrito | `field_name` (el nombre técnico del campo, no lo que escribió) |
+| `contact_form_error` | El envío falla | `error_type`: `server` o `network` |
+| `cta_click` | Clic en un botón o enlace que lleva a Contacto («Solicitar primera cita») | `link_location` (`header`, `content`, `footer`), `link_text` |
+| `whatsapp_click`, `phone_click`, `email_click` | Clic en el canal | `link_location` |
+| `directions_click` | Clic en «Ver la ubicación en Google Maps» | `link_location` |
+| `cookie_consent` | La persona elige en el aviso de cookies | `consent_choice`: `accept`, `reject`, `custom` |
 
-1. **Activadores → Nuevo → Evento personalizado.** Crea uno por cada evento de la tabla. En «Nombre del evento» pon el nombre exacto, por ejemplo `whatsapp_click`, y llama al activador «Evento – whatsapp_click».
-2. **Etiquetas → Nueva → Google Analytics → Evento de GA4.** Crea una por cada evento:
-   - ID de medición: tu `G-…`.
-   - Nombre del evento: el mismo, por ejemplo `whatsapp_click`.
-   - Activación: el activador del paso 1.
-3. **Consentimiento:** las etiquetas de Google ya respetan el Consent Mode de la web. Mientras el visitante no acepta las cookies de análisis, GA4 no instala cookies. No hace falta configurar nada más.
-4. **Vista previa:** con «Vista previa» activa, abre la web, haz clic en WhatsApp y comprueba que la etiqueta se dispara. Luego **Enviar → Publicar**.
-5. **En GA4 → Administrar → Eventos:** cuando los eventos aparezcan (puede tardar 24 h), marca `whatsapp_click`, `phone_click` y `contact_form_submit` como **eventos clave**. Son los que de verdad indican que alguien quiere pedir cita.
+Además, cada página vista lleva un **grupo de contenido** (`content_group`): `inicio`, `servicios`, `blog`, `contacto`, `tarifas`, `sobre-mi`, `metodo`, `taller`, `legal`. Sirve para ver qué sección trae contactos.
 
-Con esto, en GA4 se puede ver qué páginas y qué búsquedas traen personas que acaban contactando, no solo visitas.
+### Paso 1: eventos clave y dimensiones (GA4 → Administrar)
+
+1. **Eventos clave:** cuando los eventos aparezcan (hasta 24 h), marca **solo `generate_lead`** como evento clave. Es el «lead». No marques también `whatsapp_click` ni `contact_form_submit`, o cada contacto contaría dos veces.
+2. **Definiciones personalizadas → Crear dimensión personalizada** (ámbito *Evento*), una por parámetro: `lead_channel`, `link_location`, `link_text`, `field_name`, `error_type`, `consent_choice`. Sin este paso, los parámetros llegan pero no se pueden usar en los informes.
+
+### Paso 2: qué mirar cada mes
+
+| Métrica | Dónde | Cómo |
+| --- | --- | --- |
+| **Visitas** | Informes → Adquisición → Adquisición de tráfico | Sesiones y usuarios por canal (orgánico, directo, referidos, redes) |
+| **Leads** | Mismo informe, columna *Eventos clave* (`generate_lead`) | Desglosa por `lead_channel` para ver formulario frente a WhatsApp |
+| **Tasa de conversión** | Columna *Tasa de eventos clave de la sesión* | Leads ÷ sesiones. Compárala por canal y por página de destino |
+| **Qué páginas convierten** | Interacción → Páginas de destino, o Explorar → *Forma libre* con `content_group` | Páginas o secciones que traen visitas que acaban en lead |
+| **Embudo del formulario** | Explorar → *Exploración de embudo*: `page_view` de /contacto/ → `contact_form_start` → `contact_form_submit` | Dónde se abandona. Si sube `contact_form_invalid`, mira qué `field_name` falla |
+| **Errores de envío** | `contact_form_error` | Debería ser 0. Si aparece, revisar el correo (SMTP) en Vercel |
+| **Botones que funcionan** | `cta_click` por `link_location` y página | ¿Se pulsa más el botón del menú o el del final de la página? |
+| **Búsquedas de Google** | Search Console → Rendimiento (o el informe vinculado en GA4) | Consultas, impresiones, clics y CTR por página |
+| **Datos que faltan** | `cookie_consent` por `consent_choice` | Quien rechaza cookies se cuenta de forma anónima y agregada (Consent Mode); GA4 estima el resto. Si muchos rechazan, las cifras de GA4 son una estimación a la baja |
+
+### Paso 3: coste por lead
+
+GA4 no sabe lo que cuesta cada canal; hay que dárselo:
+
+- **Google Ads:** GA4 → Administrar → Vinculaciones → Google Ads. Importa `generate_lead` como conversión en Ads; Ads calcula solo el *Coste/conversión*.
+- **Otros gastos** (Doctoralia, Instagram promocionado, directorios): coste del mes ÷ leads de ese canal en el mes. Para que GA4 los separe, usa enlaces con UTM, por ejemplo `https://inala.es/?utm_source=instagram&utm_medium=social&utm_campaign=bio` en la bio de Instagram.
+- Para la ficha de Google Business Profile, pon como web `https://inala.es/?utm_source=google&utm_medium=organic&utm_campaign=gbp`. Si no, esas visitas se mezclan con el orgánico normal.
+
+### Paso 4: citas reales (fuera de la web)
+
+La web mide **solicitudes**, no citas: la cita se acuerda después por email o WhatsApp. Para saber cuántos leads acaban en primera cita, lo más sencillo es una hoja mensual con: fecha del contacto, canal (formulario, WhatsApp, teléfono, email, Doctoralia), cómo te conoció (preguntándolo en la primera conversación), si hubo primera cita y cuántas sesiones. Con eso:
+
+- **Tasa lead → cita** = primeras citas ÷ leads.
+- **Coste por paciente** = gasto del canal ÷ primeras citas de ese canal.
+
+[PENDIENTE: decidir si se añade al formulario un campo opcional «¿Cómo me has conocido?». Daría este dato sin preguntarlo, pero cambia el formulario y la política de privacidad.]
 
 ## 3. Reseñas en Google
 

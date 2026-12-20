@@ -129,13 +129,17 @@ const small =
 		analyticsBox.checked = consent.analytics;
 	}
 
-	function saveConsent(analytics: boolean) {
+	function saveConsent(analytics: boolean, choice: "accept" | "reject" | "custom") {
 		const consent: Consent = { technical: true, analytics, marketing: false, timestamp: Date.now() };
 		const expires = new Date();
 		expires.setFullYear(expires.getFullYear() + 1);
 		// biome-ignore lint/suspicious/noDocumentCookie: the Cookie Store API is not available in every browser we support.
 		document.cookie = `${cookieName}=${encodeURIComponent(JSON.stringify(consent))}; expires=${expires.toUTCString()}; path=/; SameSite=Lax`;
 		applyConsent(consent);
+		// After the consent update, so an accepted choice is the first event with cookies.
+		// A rejection still reaches GA4 as a cookieless ping (Consent Mode), which is
+		// how the share of rejected visits can be estimated.
+		window.gtag?.("event", "cookie_consent", { consent_choice: choice });
 		hideBanner();
 		if (modal.open) modal.close();
 	}
@@ -175,10 +179,10 @@ const small =
 		if (!target) return;
 		switch (target.dataset.cookieAction) {
 			case "accept":
-				saveConsent(true);
+				saveConsent(true, "accept");
 				break;
 			case "reject":
-				saveConsent(false);
+				saveConsent(false, "reject");
 				break;
 			case "configure":
 				modal.showModal();
@@ -187,7 +191,7 @@ const small =
 				modal.close();
 				break;
 			case "save":
-				saveConsent(analyticsBox.checked);
+				saveConsent(analyticsBox.checked, "custom");
 				break;
 		}
 	});

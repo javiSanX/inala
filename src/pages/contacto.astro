@@ -539,7 +539,7 @@ const faqs = [
 
 <script>
 	import { actions } from "astro:actions";
-	import { track } from "../scripts/track";
+	import { track, trackLead } from "../scripts/track";
 
 	// The form posts to the sendData action (serverless on Vercel), which mails
 	// the request to the practice and a confirmation to the visitor, as on main.
@@ -594,6 +594,33 @@ const faqs = [
 	toast?.addEventListener("focusin", stopTimer);
 	toast?.addEventListener("focusout", startTimer);
 
+	// Form funnel for GA4: start → (invalid) → submit or error. Only field
+	// names and error kinds are sent, never what the visitor wrote or chose.
+	let started = false;
+	form?.addEventListener("input", () => {
+		if (started) return;
+		started = true;
+		track("contact_form_start");
+	});
+	// `invalid` does not bubble, so listen in the capture phase. Native
+	// validation fires it once per empty or wrong field on each submit attempt,
+	// with microtask checkpoints in between; a task boundary marks the next
+	// attempt, so only the first field of each attempt is reported.
+	let invalidReported = false;
+	form?.addEventListener(
+		"invalid",
+		(event) => {
+			if (invalidReported) return;
+			invalidReported = true;
+			window.setTimeout(() => {
+				invalidReported = false;
+			});
+			const field = event.target as HTMLInputElement;
+			track("contact_form_invalid", { field_name: field.name || field.id });
+		},
+		true,
+	);
+
 	form?.addEventListener("submit", async (event) => {
 		event.preventDefault();
 		if (!submit || submit.disabled) return;
@@ -602,15 +629,21 @@ const faqs = [
 		if (submitLabel) submitLabel.textContent = "Enviando…";
 		closeToast();
 		let ok = false;
+		let errorType = "server";
 		try {
 			const { error } = await actions.sendData(new FormData(form));
 			ok = !error;
 		} catch {
 			ok = false;
+			errorType = "network";
 		}
 		if (ok) {
 			track("contact_form_submit");
+			trackLead("form");
 			form.reset();
+			started = false;
+		} else {
+			track("contact_form_error", { error_type: errorType });
 		}
 		submit.disabled = false;
 		if (submitLabel) submitLabel.textContent = idleLabel;

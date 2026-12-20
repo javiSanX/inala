@@ -58,6 +58,23 @@ const {
 } = Astro.props;
 
 const site = Astro.site ?? Astro.url;
+
+// GA4 content group: the site section, so reports can compare traffic and
+// leads by section (services, blog, contact…) instead of page by page.
+const firstSegment = Astro.url.pathname.split("/")[1] ?? "";
+const contentGroups: Record<string, string> = {
+	"": "inicio",
+	servicios: "servicios",
+	blog: "blog",
+	contacto: "contacto",
+	tarifas: "tarifas",
+	"sobre-mi": "sobre-mi",
+	"nuestro-metodo": "metodo",
+	"taller-miedo-a-volar": "taller",
+	"aviso-legal-y-politica-de-cookies": "legal",
+	"politica-de-privacidad": "legal",
+};
+const contentGroup = noindex ? "error" : (contentGroups[firstSegment] ?? "otras");
 const canonicalUrl = new URL(Astro.url.pathname, site).href;
 const home = new URL("/", site).href;
 
@@ -195,7 +212,7 @@ const structuredData = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<!-- Google Consent Mode: everything denied until the cookie banner records a choice. -->
-		<script is:inline define:vars={{ measurementId: googleAnalyticsMeasurementID ?? null }}>
+		<script is:inline define:vars={{ measurementId: googleAnalyticsMeasurementID ?? null, contentGroup }}>
 			window.dataLayer = window.dataLayer || [];
 			window.gtag = function () {
 				// biome-ignore lint/complexity/noArguments: gtag.js only reads Arguments objects from the dataLayer.
@@ -225,6 +242,7 @@ const structuredData = {
 					anonymize_ip: true,
 					allow_google_signals: false,
 					allow_ad_personalization_signals: false,
+					content_group: contentGroup,
 				});
 			}
 		</script>
