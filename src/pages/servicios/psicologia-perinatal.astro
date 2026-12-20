@@ -18,27 +18,27 @@ import { contactHref, ctaLabel, email } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 import { serviceSchema } from "../../lib/schema";
 
-const title = "Psicología perinatal y crianza en Pamplona | Inala";
+const title = "Psicóloga perinatal en Pamplona: embarazo y posparto | Inala";
 
 const description =
-	"Apoyo psicológico para madres, padres y cuidadores en Pamplona y online: cansancio, culpa, rabietas, límites y desacuerdos de crianza.";
+	"Psicología perinatal en Pamplona y online: apoyo en el embarazo, el posparto y la pérdida gestacional, y acompañamiento en la crianza. Sesiones de 60 minutos.";
 
 const sessionSteps = [
 	{
 		title: "Sesiones de 60 minutos",
-		text: "Tiempo para desahogarte, mirar con calma lo que pasa en casa y sentir que alguien te escucha, sin prisas ni reproches.",
+		text: "Tiempo para desahogarte, mirar con calma lo que estás viviendo y sentir que alguien te escucha, sin prisas ni reproches.",
 	},
 	{
 		title: "Menos culpa, más comprensión",
-		text: "Un lugar donde hablar sin juicios del cansancio, las dudas y los sentimientos contradictorios que a menudo se viven en soledad.",
+		text: "Un lugar donde hablar sin juicios del miedo, el cansancio, las dudas y los sentimientos contradictorios que a menudo se viven en soledad.",
 	},
 	{
-		title: "Entender a tus hijos",
-		text: "Vemos juntos qué hay detrás de su comportamiento, sus rabietas y lo que necesitan en cada etapa.",
+		title: "Cuidar el vínculo",
+		text: "Vemos juntos qué necesitas tú y qué necesita tu bebé o tus hijos en cada etapa, del embarazo a la crianza.",
 	},
 	{
 		title: "Herramientas prácticas y límites respetuosos",
-		text: "Formas concretas de comunicaros, de manejar los momentos de desborde y de llegar a acuerdos de crianza en casa.",
+		text: "Formas concretas de manejar la ansiedad y los momentos de desborde, de comunicaros y de llegar a acuerdos en casa.",
 	},
 	{
 		title: "En Pamplona o por videollamada",
@@ -48,27 +48,37 @@ const sessionSteps = [
 
 const audiences: { icon: IconName; title: string; text: string }[] = [
 	{
+		icon: "eco",
+		title: "Durante el embarazo",
+		text: "Cuando la ilusión convive con miedos, ansiedad o cambios emocionales que no esperabas, o cuando el embarazo llega después de una pérdida o en un momento difícil.",
+	},
+	{
 		icon: "child_care",
-		title: "Familias en primeros años y primera infancia",
+		title: "En el posparto y los primeros años",
 		text: "Cuando atravesáis el posparto o los primeros años de crianza y os estáis adaptando a vuestro nuevo papel de madre o padre, con el cansancio y las dudas que trae.",
 	},
 	{
-		icon: "self_improvement",
-		title: "Desbordamiento, culpa y autoexigencia parental",
-		text: "Cuando el agotamiento pesa, pierdes la paciencia con facilidad o la culpa por no llegar a todo se hace grande.",
-	},
-	{
-		icon: "diversity_1",
-		title: "Etapa escolar, preadolescencia y cambios de ciclo",
-		text: "Cuando los hijos crecen y cada etapa (el colegio, las pantallas, la preadolescencia) os pide nuevas formas de acompañarles.",
+		icon: "healing",
+		title: "Tras una pérdida gestacional",
+		text: "Cuando necesitas un espacio para el duelo por un embarazo que no llegó a término, a tu ritmo y sin que nadie le quite importancia a lo que sientes.",
 	},
 ];
 
 const problems: { icon: IconName; title: string; text: string }[] = [
 	{
-		icon: "sentiment_very_dissatisfied",
-		title: "Gestión de rabietas y desbordes emocionales",
-		text: "Entender qué le pasa a tu hijo en esos momentos, cómo ayudarle a calmarse y cómo responder sin gritos.",
+		icon: "air",
+		title: "Ansiedad y miedos en el embarazo",
+		text: "Calmar la preocupación constante por el bebé o por el parto, y vivir el embarazo con más serenidad.",
+	},
+	{
+		icon: "light_mode",
+		title: "Tristeza y depresión posparto",
+		text: "Entender por qué no te sientes como esperabas, aliviar la tristeza, la irritabilidad o el vacío, y volver a reconocerte.",
+	},
+	{
+		icon: "volunteer_activism",
+		title: "Duelo por pérdida gestacional",
+		text: "Dar lugar al dolor de la pérdida, también cuando el entorno no sabe cómo acompañarlo, y encontrar una forma de seguir adelante.",
 	},
 	{
 		icon: "battery_alert",
@@ -76,28 +86,34 @@ const problems: { icon: IconName; title: string; text: string }[] = [
 		text: "Soltar el perfeccionismo, el miedo a equivocarte y el agotamiento de la carga mental diaria.",
 	},
 	{
-		icon: "shield",
-		title: "Límites claros desde el respeto mutuo",
-		text: "Poner límites claros y sostenerlos con calma, sin gritos y sin ceder solo por agotamiento.",
-	},
-	{
 		icon: "favorite",
-		title: "Discrepancias de crianza en la pareja",
-		text: "Poneros de acuerdo en cómo educar, no meter a los hijos en medio y cuidar vuestro espacio de pareja.",
+		title: "Cambios de identidad, pareja y vínculo",
+		text: "Adaptarte a tu nuevo papel, cuidar la relación de pareja tras la llegada del bebé y fortalecer el vínculo con tus hijos.",
 	},
 	{
-		icon: "volunteer_activism",
-		title: "Vínculo y heridas de la propia infancia",
-		text: "Fortalecer el vínculo con tus hijos, reparar los momentos de desconexión y mirar las heridas de tu propia infancia que se despiertan al criar.",
-	},
-	{
-		icon: "change_circle",
-		title: "Transiciones vitales y etapas críticas",
-		text: "Acompañar a tus hijos en la llegada de un hermano, una separación, el inicio del colegio o un cambio inesperado en la rutina.",
+		icon: "shield",
+		title: "Crianza: rabietas y límites desde el respeto",
+		text: "Entender qué le pasa a tu hijo en sus desbordes, poner límites claros y sostenerlos con calma, y poneros de acuerdo en cómo educar.",
 	},
 ];
 
 const faqs = [
+	{
+		question:
+			"¿Es normal necesitar ayuda psicológica durante el embarazo o el posparto?",
+		answer:
+			"Sí. El embarazo y el posparto traen cambios físicos, emocionales y en la vida diaria muy grandes, y es habitual sentir miedo, tristeza, ansiedad o sentimientos contradictorios. Pedir ayuda no significa que lo estés haciendo mal: es una forma de cuidarte a ti y a tu bebé.",
+	},
+	{
+		question: "¿Cuándo conviene consultar en el posparto?",
+		answer:
+			"Si la tristeza, la ansiedad o la sensación de no poder con todo duran más de unas semanas, si te cuesta conectar con tu bebé o si notas que no te reconoces, merece la pena consultar. Si tienes pensamientos de hacerte daño, pide ayuda de inmediato: llama al <strong>024</strong> (gratuito, 24 horas) o al <strong>112</strong>.",
+	},
+	{
+		question: "¿Acompañas el duelo por una pérdida gestacional?",
+		answer:
+			"Sí. Acompaño el duelo por una pérdida gestacional o perinatal, a tu ritmo y sin presiones, también cuando el entorno no reconoce la pérdida o cuando os afecta de forma distinta a cada miembro de la pareja.",
+	},
 	{
 		question:
 			"¿Tienen que venir los hijos a las sesiones de psicología perinatal?",
@@ -150,19 +166,20 @@ const schema = [
 		/>
 		<Fragment slot="title">
 			{
-				/* Below lg each run is its own line, sized from the viewport width so
-			  the lead is the larger and both always fit on one line. */
+				/* Each run is its own line (the lead names the city, so the accent
+			  would otherwise run on after it). Below lg both are sized from the
+			  viewport width so the lead is the larger. */
 			}
-			<span class="max-lg:block max-lg:text-hero-lead">Psicología perinatal y crianza</span
+			<span class="max-lg:block max-lg:text-hero-lead">Psicología perinatal en Pamplona</span
 			><span class="sr-only">:</span>{" "}
-			<span class="hero-accent max-lg:block max-lg:text-hero-run"
-				>apoyo para madres y padres</span
+			<span class="hero-accent block max-lg:text-hero-run"
+				>embarazo y posparto</span
 			>
 		</Fragment>
 		<p class="max-w-xl text-lead text-ink-muted">
-			Un acompañamiento cercano para hablar de las dudas, el cansancio y la culpa
-			que trae la crianza, y para encontrar pautas que funcionen en vuestra casa,
-			desde el respeto y el vínculo con vuestros hijos.
+			Un acompañamiento cercano en el embarazo, el posparto, la pérdida
+			gestacional y la crianza, para hablar sin juicios del miedo, el cansancio y
+			la culpa, y cuidar de ti y de tu bebé.
 		</p>
 
 		<div class="flex flex-wrap gap-3 pt-2">
@@ -256,7 +273,7 @@ const schema = [
 	<CtaBand
 		id="contacto-reserva"
 		label="Primera cita"
-		title="Pedir ayuda en la crianza también es cuidar de tus hijos"
+		title="Pedir ayuda en esta etapa también es cuidar de los tuyos"
 	>
 		<p>
 			Tengo un Máster en Salud Mental Perinatal (IESMP, 2026) y experiencia

@@ -1,0 +1,192 @@
+---
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import OtherServices from "../../components/OtherServices.astro";
+import PageHero from "../../components/PageHero.astro";
+import Button from "../../components/ui/Button.astro";
+import CtaBand from "../../components/ui/CtaBand.astro";
+import Faq from "../../components/ui/Faq.astro";
+import Note from "../../components/ui/Note.astro";
+import Section from "../../components/ui/Section.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import TopicList from "../../components/ui/TopicList.astro";
+import {
+	childLink,
+	contactHref,
+	ctaLabel,
+	email,
+	services,
+} from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+import { serviceSchema } from "../../lib/schema";
+
+const title = "Psicóloga infantil y de adolescentes en Pamplona | Inala";
+
+const description =
+	"Psicología infantil y para adolescentes en Pamplona: con los más pequeños, a través del juego y contando con los padres. Sesiones de 60 minutos.";
+
+// Sessions with children and teenagers are individual therapy: same price and
+// length, taken from `services` (site.ts).
+const individual = services.find(
+	(item) => item.href === "/servicios/terapia-individual/",
+);
+if (!individual) throw new Error("Missing service: Terapia Individual");
+
+// How María works with minors, as the individual therapy page already states it.
+const approach = [
+	{
+		icon: "child_care",
+		title: "Niños",
+		text: "Con los más pequeños trabajo a través del juego y la expresión plástica y emocional, y cuento con los padres o tutores durante todo el proceso.",
+	},
+	{
+		icon: "chat",
+		title: "Adolescentes",
+		text: "Un lugar sin juicios y propio, donde poner palabras a lo que viven en esta etapa de cambio, a su ritmo y sin sentirse evaluados.",
+	},
+	{
+		icon: "family_restroom",
+		title: "Con los padres",
+		text: "La primera entrevista suele hacerse solo con los padres o tutores legales, para que podáis contarme con libertad el motivo de consulta, la situación familiar o escolar y los antecedentes importantes.",
+	},
+];
+
+const topics = [
+	{
+		icon: "air",
+		title: "Miedos, preocupaciones y ansiedad",
+		text: "Cuando los miedos o los nervios le impiden dormir, ir al colegio o hacer cosas propias de su edad.",
+	},
+	{
+		icon: "sentiment_very_dissatisfied",
+		title: "Rabietas, enfado y desbordes",
+		text: "Entender qué hay detrás de sus reacciones y ayudarle a reconocer y regular lo que siente.",
+	},
+	{
+		icon: "change_circle",
+		title: "Cambios en la familia",
+		text: "La llegada de un hermano, una separación, una mudanza o la pérdida de alguien querido.",
+	},
+	{
+		icon: "person",
+		title: "Autoestima y relación con los demás",
+		text: "Inseguridad, dificultades con los amigos o malestar en el colegio.",
+	},
+	{
+		icon: "light_mode",
+		title: "Tristeza y desánimo",
+		text: "Cuando lo notáis apagado, sin ganas o más aislado de lo habitual.",
+	},
+	{
+		icon: "psychology",
+		title: "La adolescencia",
+		text: "Identidad, cambios de ánimo y conflictos en casa, en una etapa en la que todo se mueve a la vez.",
+	},
+];
+
+const faqs = [
+	{
+		question: "¿Cómo es la primera sesión?",
+		answer:
+			"La primera entrevista suele hacerse solo con los padres o tutores legales, sin el menor, para que podáis contarme con libertad el motivo de consulta, la situación familiar o escolar y los antecedentes importantes. En las sesiones siguientes empiezo a trabajar directamente con el menor o propongo sesiones mixtas, según su edad y lo que necesite.",
+	},
+	{
+		question: "¿Cuánto cuesta y cuánto dura cada sesión?",
+		answer: `Cada sesión dura ${individual.duration} y cuesta <strong>${individual.price}</strong>, igual que la terapia individual.`,
+	},
+	{
+		question: "¿Participan los padres en el proceso?",
+		answer:
+			"Sí. Con los más pequeños cuento con los padres o tutores durante todo el proceso, porque sois quienes mejor conocéis a vuestro hijo y quienes le acompañáis cada día.",
+	},
+];
+
+const schema = [
+	serviceSchema(childLink.href, description, Astro.site ?? Astro.url),
+];
+---
+
+<Layout title={title} description={description} schema={schema}>
+	<PageHero title="Psicóloga infantil y de adolescentes en Pamplona">
+		<Breadcrumbs
+			slot="breadcrumbs"
+			items={[
+				{ name: "Inicio", href: "/" },
+				{ name: "Servicios", href: "/servicios/" },
+				{ name: childLink.name },
+			]}
+		/>
+		<p class="max-w-2xl text-lead text-ink-muted">
+			Un espacio a la medida de niños y adolescentes, en mi consulta de
+			Pamplona, para entender lo que les pasa y acompañarles contando con la
+			familia durante todo el proceso.
+		</p>
+		<div class="flex flex-wrap gap-3 pt-2">
+			<Button href={contactHref} icon="calendar_today">
+				<span>{ctaLabel}</span>
+			</Button>
+		</div>
+	</PageHero>
+
+	<!-- Cómo trabajo -->
+	<Section tone="white">
+		<SectionHeader
+			title="¿Cómo trabajo con niños y adolescentes?"
+			layout="stack"
+			size="large"
+		/>
+		<TopicList items={approach} icons class="mt-12" />
+	</Section>
+
+	<!-- Qué se trabaja -->
+	<Section tone="mist">
+		<SectionHeader
+			title="¿Qué dificultades se trabajan?"
+			layout="stack"
+			size="large"
+		/>
+		<TopicList items={topics} icons class="mt-12" />
+		<Note class="mt-16">
+			Si algo os preocupa de vuestro hijo, no hace falta esperar a que sea
+			grave: consultar a tiempo ayuda a toda la familia.
+		</Note>
+	</Section>
+
+	<CtaBand
+		id="contacto-reserva"
+		label="Primera cita"
+		title="Acompañar a tu hijo también es pedir ayuda cuando la necesitáis"
+	>
+		<p class="tabular-nums">
+			Solicita la primera cita o escríbeme si antes quieres resolver alguna
+			duda. Sesión de {individual.duration} · {individual.price}.
+		</p>
+		<Fragment slot="actions">
+			<Button href={contactHref} variant="inverse" arrow>
+				<span>{ctaLabel}</span>
+			</Button>
+			<Button href={`mailto:${email}`} variant="inverse-outline" icon="mail">
+				<span>{email}</span>
+			</Button>
+		</Fragment>
+	</CtaBand>
+
+	<!-- Preguntas frecuentes -->
+	<Section>
+		<div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+			<SectionHeader
+				title="Preguntas frecuentes sobre la psicología infantil"
+				layout="stack"
+				size="large"
+				class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
+			>
+				<p>
+					Es normal tener dudas antes de empezar. Si la vuestra no está aquí,
+					escribidme.
+				</p>
+			</SectionHeader>
+			<Faq items={faqs} class="lg:col-span-7" />
+		</div>
+	</Section>
+
+	<OtherServices />
+</Layout>

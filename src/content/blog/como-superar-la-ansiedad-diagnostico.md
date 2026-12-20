@@ -2,6 +2,7 @@
 title: Cómo manejar la ansiedad ante un diagnóstico médico
 subtitle: 'Una guía práctica: por qué se dispara la ansiedad durante la espera y qué te ayuda a sostener la incertidumbre sin que te paralice.'
 pubDate: 2025-12-06
+updatedDate: 2026-12-20
 author: María Sánchez
 description: 'El impacto emocional de esperar un diagnóstico médico: por qué se instala la ansiedad, herramientas prácticas y cómo la terapia, también online, puede ayudarte.'
 image: ../../assets/blog/como-superar-la-ansiedad-diagnostico.webp
@@ -9,8 +10,6 @@ imageAlt: 'Mujer pensativa y preocupada, sentada a una mesa en una consulta méd
 services:
   - /servicios/terapia-individual
   - /servicios/terapia-online
-related:
-  - el-coraje-de-seguir-adelante
 ---
 ## **Cuando la vida se detiene**
 
@@ -18,7 +17,7 @@ Hoy necesito hablar de uno de esos momentos que pueden romperlo todo sin hacer r
 
 Todo comienza con pequeñas señales de tu cuerpo que intentas ignorar... hasta que ya no puedes. Tu cuerpo empieza a hablarte con una claridad que da miedo: "Algo no está bien". Los síntomas te confunden, te faltan fuerzas, te sientes extraño, vulnerable. Luego llegan las analíticas, esas cifras que no entiendes del todo pero que sabes que van mal. Lo notas en la cara de los médicos, en la rapidez de su paso, en el silencio frío que se instala en la consulta. Un silencio que pesa. Un silencio que asusta. Un silencio que te confirma, sin palabras, que algo serio está ocurriendo.
 
-Aún así, no hay respuestas definitivas, solo posibilidades. Posibilidades duras, difíciles de escuchar, enfermedades que pueden cambiarlo todo. Y, sin embargo, hay que esperar. Ese "hay que esperar" se clava como una espina, que te obliga a vivir en un terreno donde nada es seguro.
+Aún así, no hay respuestas definitivas, solo posibilidades. Posibilidades duras, difíciles de escuchar, enfermedades que pueden cambiarlo todo. Y, sin embargo, hay que esperar. Ese "hay que esperar" se clava como una espina, que te obliga a vivir en un terreno donde nada es seguro. Y en ese instante, casi sin darte cuenta, el tiempo se detiene.
 
 ### **Cuando la ansiedad toma el control**
 

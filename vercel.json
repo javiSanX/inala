@@ -30,7 +30,12 @@
 		},
 		{
 			"source": "/blog/El_coraje_de_seguir_adelante",
-			"destination": "/blog/el-coraje-de-seguir-adelante/",
+			"destination": "/blog/como-superar-la-ansiedad-diagnostico/",
+			"statusCode": 301
+		},
+		{
+			"source": "/blog/el-coraje-de-seguir-adelante{/}?",
+			"destination": "/blog/como-superar-la-ansiedad-diagnostico/",
 			"statusCode": 301
 		},
 		{

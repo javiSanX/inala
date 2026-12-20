@@ -2,6 +2,7 @@
 title: 'Cómo superar la ansiedad social: 5 técnicas prácticas'
 subtitle: 'En qué se diferencia de la timidez y cinco técnicas para manejar el miedo a ser juzgado.'
 pubDate: 2025-11-24T09:00:00.000Z
+updatedDate: 2026-12-20
 author: María Sánchez
 description: 'La ansiedad social es un miedo intenso a ser observado y juzgado. 5 técnicas basadas en la TCC y el mindfulness para gestionar el miedo social.'
 image: ../../assets/blog/como-superar-la-ansiedad.webp
@@ -62,3 +63,21 @@ Las personas con **ansiedad social** suelen ser sus peores críticas.
 Si la **ansiedad social** está interfiriendo significativamente con tu calidad de vida, tu carrera o tus relaciones, puede ser un buen momento para pedir ayuda profesional.
 
 En terapia, presencial en Pamplona u online, podemos buscar herramientas adaptadas a ti y un espacio seguro para explorar las raíces de tu **miedo social**.
+
+## Preguntas frecuentes sobre la ansiedad social
+
+### ¿En qué se diferencia la ansiedad social de la timidez?
+
+La timidez es una forma de ser: cuesta arrancar en situaciones nuevas, pero el malestar se pasa y no te impide hacer lo que quieres. En la **ansiedad social**, el miedo a ser juzgado es intenso y persistente, aparece antes, durante y después de las situaciones, y lleva a evitarlas aunque te cueste oportunidades en el trabajo, en los estudios o en tus relaciones.
+
+### ¿La ansiedad social se puede superar?
+
+Sí, se puede trabajar. Con ayuda profesional, muchas personas aprenden a entender su miedo, a dejar de evitar y a relacionarse con más tranquilidad. No se trata de no volver a sentir nervios nunca, sino de que dejen de decidir por ti.
+
+### ¿Cuánto dura la terapia para la ansiedad social?
+
+Depende de cada persona: de cuánto tiempo lleve el miedo, de cuántas áreas de tu vida ocupe y de tu ritmo. En las primeras sesiones definimos juntos qué quieres conseguir y vamos revisando cómo avanzas.
+
+### ¿Puedo hacer la terapia online?
+
+Sí. Las sesiones pueden ser presenciales en Pamplona o por videollamada. Para algunas personas con ansiedad social, empezar desde casa hace que el primer paso sea más fácil.

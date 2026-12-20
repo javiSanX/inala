@@ -52,7 +52,11 @@ export default defineConfig({
 		"/blog/author": "/blog/",
 		"/blog/author/maria-sanchez": "/blog/",
 		"/blog/author/Maria Sanchez": "/blog/",
-		"/blog/El_coraje_de_seguir_adelante": "/blog/el-coraje-de-seguir-adelante/",
+		"/blog/El_coraje_de_seguir_adelante":
+			"/blog/como-superar-la-ansiedad-diagnostico/",
+		// Merged into the diagnosis post (same text) in December 2026.
+		"/blog/el-coraje-de-seguir-adelante":
+			"/blog/como-superar-la-ansiedad-diagnostico/",
 		"/blog/Guia_de_supervivencia_navideña":
 			"/blog/guia-de-supervivencia-navidena/",
 		"/blog/como_superar_la_andiedad":

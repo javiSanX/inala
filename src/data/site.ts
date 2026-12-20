@@ -141,11 +141,19 @@ export const services: Service[] = [
 		href: "/servicios/psicologia-perinatal/",
 		icon: "child_care",
 		summary:
-			"Para madres y padres que buscan apoyo en la crianza: cansancio, culpa, límites o desacuerdos educativos.",
+			"Para el embarazo, el posparto y la crianza: miedos, tristeza, pérdida gestacional, cansancio, culpa o desacuerdos educativos.",
 		price: "65 €",
 		duration: "60 minutos",
 	},
 ];
+
+// Sessions with children and teenagers are individual therapy (same price),
+// so the page is not in `services`; menus list it after the services.
+export const childLink = {
+	name: "Psicología infantil y adolescente",
+	href: "/servicios/psicologia-infantil/",
+	icon: "child_care",
+};
 
 // Online is how the sessions happen, not a separate service: menus list it
 // after the services and link to the page that explains how it works.
@@ -162,7 +170,12 @@ export const workshopLink = {
 	icon: "flight_takeoff",
 };
 
-export const serviceMenuLinks = [...services, onlineLink, workshopLink];
+export const serviceMenuLinks = [
+	...services,
+	childLink,
+	onlineLink,
+	workshopLink,
+];
 
 // Training, most recent first, as María listed it. `school` also feeds the
 // schema `alumniOf`; courses without a school are left out of it.
