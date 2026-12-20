@@ -2,13 +2,15 @@
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import OtherServices from "../../components/OtherServices.astro";
 import PageHero from "../../components/PageHero.astro";
+import RelatedPosts from "../../components/RelatedPosts.astro";
 import Button from "../../components/ui/Button.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
 import Faq from "../../components/ui/Faq.astro";
+import Icon from "../../components/ui/Icon.astro";
+import type { IconName } from "../../components/ui/icons";
 import Note from "../../components/ui/Note.astro";
 import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
-import TopicList from "../../components/ui/TopicList.astro";
 import {
 	childLink,
 	contactHref,
@@ -32,7 +34,7 @@ const individual = services.find(
 if (!individual) throw new Error("Missing service: Terapia Individual");
 
 // How María works with minors, as the individual therapy page already states it.
-const approach = [
+const approach: { icon: IconName; title: string; text: string }[] = [
 	{
 		icon: "child_care",
 		title: "Niños",
@@ -50,7 +52,7 @@ const approach = [
 	},
 ];
 
-const topics = [
+const topics: { icon: IconName; title: string; text: string }[] = [
 	{
 		icon: "air",
 		title: "Miedos, preocupaciones y ansiedad",
@@ -128,23 +130,62 @@ const schema = [
 	</PageHero>
 
 	<!-- Cómo trabajo -->
-	<Section tone="white">
+	<Section tone="mist">
 		<SectionHeader
 			title="¿Cómo trabajo con niños y adolescentes?"
 			layout="stack"
 			size="large"
 		/>
-		<TopicList items={approach} icons class="mt-12" />
+		<ul class="mt-24 grid gap-x-12 gap-y-20 lg:grid-cols-3">
+			{
+				approach.map((item, index) => (
+					<li
+						class="reveal-blur relative border-t border-seafoam pt-16"
+						data-reveal
+						style={`--reveal: ${index}`}
+					>
+						<span class="absolute top-0 left-0 grid size-16 -translate-y-1/2 place-items-center rounded-full bg-white text-3xl text-teal ring-8 ring-mist">
+							<Icon name={item.icon} />
+						</span>
+						<h3 class="font-display text-heading font-normal text-ink">
+							{item.title}
+						</h3>
+						<p class="mt-4 text-body text-ink-muted">{item.text}</p>
+					</li>
+				))
+			}
+		</ul>
 	</Section>
 
 	<!-- Qué se trabaja -->
-	<Section tone="mist">
+	<Section tone="white">
 		<SectionHeader
 			title="¿Qué dificultades se trabajan?"
 			layout="stack"
 			size="large"
 		/>
-		<TopicList items={topics} icons class="mt-12" />
+		<ul class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				topics.map((topic, index) => (
+					<li
+						class="reveal-blur flex flex-col gap-3"
+						data-reveal
+						style={`--reveal: ${index}`}
+					>
+						<div class="flex items-center gap-4">
+							<span class="grid size-10 shrink-0 place-items-center rounded-full bg-seafoam-soft text-xl text-teal">
+								<Icon name={topic.icon} />
+							</span>
+							<span class="h-px flex-1 bg-line" aria-hidden="true" />
+						</div>
+						<h3 class="font-display text-lead font-normal text-ink">
+							{topic.title}
+						</h3>
+						<p class="text-body text-ink-muted">{topic.text}</p>
+					</li>
+				))
+			}
+		</ul>
 		<Note class="mt-16">
 			Si algo os preocupa de vuestro hijo, no hace falta esperar a que sea
 			grave: consultar a tiempo ayuda a toda la familia.
@@ -187,6 +228,8 @@ const schema = [
 			<Faq items={faqs} class="lg:col-span-7" />
 		</div>
 	</Section>
+
+	<RelatedPosts service={childLink.href} />
 
 	<OtherServices />
 </Layout>
