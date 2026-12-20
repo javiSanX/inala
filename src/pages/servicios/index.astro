@@ -6,6 +6,7 @@ import Section from "../../components/ui/Section.astro";
 import {
 	address,
 	addressCenter,
+	childLink,
 	contactHref,
 	ctaLabel,
 	onlineLink,
@@ -75,6 +76,14 @@ const description =
 				<a
 					class="font-semibold text-teal underline underline-offset-4 transition-[color] duration-200 hover:text-teal-strong"
 					href={onlineLink.href}>Cómo funciona la terapia online</a
+				>.
+			</p>
+			<p class="text-lead text-ink-muted">
+				Con niños y adolescentes trabajo contando con la familia durante todo el
+				proceso.<br>
+				<a
+					class="font-semibold text-teal underline underline-offset-4 transition-[color] duration-200 hover:text-teal-strong"
+					href={childLink.href}>Ver {childLink.name.toLowerCase()}</a
 				>.
 			</p>
 			<p class="text-lead text-ink-muted">
