@@ -63,4 +63,4 @@ El proceso es confidencial y busca construir un espacio seguro donde ambos podá
 
 Si tu relación está atravesando un momento difícil o simplemente queréis fortalecer vuestro vínculo, la **terapia de pareja online** es una inversión en vuestro futuro juntos. No esperes a que los problemas crezcan.
 
-Puedo acompañaros por videollamada o en mi consulta de Pamplona, sin tomar partido y a vuestro ritmo.
+Puedo acompañaros por videollamada o en [terapia de pareja en Pamplona](/servicios/terapia-de-pareja/), en mi consulta, sin tomar partido y a vuestro ritmo.

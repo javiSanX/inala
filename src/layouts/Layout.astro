@@ -11,6 +11,7 @@ import {
 	googleSiteVerification,
 } from "../data/analytics";
 import {
+	doctoraliaUrl,
 	email,
 	geo,
 	googleBusinessUrl,
@@ -22,6 +23,7 @@ import {
 	openingHours,
 	postalAddress,
 	services,
+	siteAlternateNames,
 	siteName,
 	therapistName,
 	training,
@@ -96,6 +98,7 @@ const structuredData = {
 			"@id": `${home}#web`,
 			url: home,
 			name: siteName,
+			alternateName: siteAlternateNames,
 			inLanguage: "es-ES",
 			publisher: { "@id": `${home}#consulta` },
 		},
@@ -118,6 +121,7 @@ const structuredData = {
 			"@type": "MedicalBusiness",
 			"@id": `${home}#consulta`,
 			name: siteName,
+			alternateName: siteAlternateNames,
 			url: home,
 			logo: new URL(logoUrl, site).href,
 			image: new URL(practicePreview.src, site).href,
@@ -149,6 +153,7 @@ const structuredData = {
 			"@id": `${home}#maria`,
 			name: therapistName,
 			jobTitle: "Psicóloga general sanitaria",
+			sameAs: [doctoraliaUrl],
 			identifier: {
 				"@type": "PropertyValue",
 				propertyID: "Nº de colegiada",

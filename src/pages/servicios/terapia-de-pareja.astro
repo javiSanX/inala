@@ -14,7 +14,7 @@ import Note from "../../components/ui/Note.astro";
 import Quote from "../../components/ui/Quote.astro";
 import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
-import { contactHref, ctaLabel, email } from "../../data/site";
+import { contactHref, ctaLabel, email, services } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 import { serviceSchema } from "../../lib/schema";
 
@@ -97,7 +97,15 @@ const problems: { icon: IconName; title: string; text: string }[] = [
 	},
 ];
 
+// Price and duration from `services` (site.ts), the same source as the pricing page.
+const couple = services.find((item) => item.href === "/servicios/terapia-de-pareja/");
+if (!couple) throw new Error("Missing service: Terapia de Pareja");
+
 const faqs = [
+	{
+		question: "¿Cuánto cuesta la terapia de pareja en Pamplona?",
+		answer: `Cada sesión de terapia de pareja dura ${couple.duration} y cuesta <strong>${couple.price}</strong>, tanto en la consulta de Pamplona como online por videollamada. Pagáis cada sesión por separado, sin cuotas ni permanencias.`,
+	},
 	{
 		question:
 			"¿Qué pasa si una de las partes no está del todo convencida de venir?",
@@ -149,12 +157,13 @@ const schema = [
 		/>
 		<Fragment slot="title">
 			{
-				/* Below lg each run is its own line, sized from the viewport width so
-			  the lead is the larger and both always fit on one line. */
+				/* Each run is its own line (the lead names the city, so the accent
+			  would otherwise run on after it). Below lg both are sized from the
+			  viewport width so the lead is the larger. */
 			}
-			<span class="max-lg:block max-lg:text-hero-lead">Terapia de pareja</span
+			<span class="max-lg:block max-lg:text-hero-lead">Terapia de pareja en Pamplona</span
 			><span class="sr-only">:</span>{" "}
-			<span class="hero-accent max-lg:block max-lg:text-hero-run"
+			<span class="hero-accent block max-lg:text-hero-run"
 				>volver a entenderos</span
 			>
 		</Fragment>
@@ -277,7 +286,7 @@ const schema = [
 	<Section>
 		<div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
 			<SectionHeader
-				title="Preguntas frecuentes sobre la terapia de pareja"
+				title="Preguntas frecuentes sobre la terapia de pareja en Pamplona"
 				layout="stack"
 				size="large"
 				class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"

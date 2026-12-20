@@ -5,6 +5,9 @@ export const logo = logoImage;
 // Stable public URL of the same logo, for structured data.
 export const logoUrl = "/logo-light.webp";
 export const siteName = "INALA Centro de Psicoterapia";
+// Other names people use for the practice (search queries, page titles):
+// schema `alternateName`, so the brand search resolves to this site.
+export const siteAlternateNames = ["INALA Psicoterapia", "Inala"];
 
 export const contactHref = "/contacto/";
 export const email = "hola@inala.es";
@@ -19,6 +22,10 @@ export const googleBusinessUrl =
 // vercel.json), which is also what the printed QR encodes.
 export const googleReviewUrl = "https://g.page/r/CU5T9lK9LbF0EBM/review";
 export const therapistName = "María Sánchez";
+// María's Doctoralia profile (her own listing): schema `sameAs` on the Person.
+// Kept without the tracking/filter fragment Doctoralia appends to shared links.
+export const doctoraliaUrl =
+	"https://www.doctoralia.es/perfil/maria-sanchez-cobos";
 // As written in the Colegio register (see licenseRegistryUrl).
 export const licenseNumber = "N-02300";
 // María's entry in the public register of the Colegio Oficial de la Psicología

@@ -17,10 +17,10 @@ import {
 } from "../data/site";
 import Layout from "../layouts/Layout.astro";
 
-const title = "Tarifas de psicoterapia en Pamplona y online | Inala";
+const title = "Precios de psicólogo en Pamplona y online | Inala";
 
 const description =
-	"Terapia individual 65 €, de pareja o familiar 75 €. Sesiones de 60 minutos en Pamplona u online por videollamada, sin cuotas ni permanencias.";
+	"Precio por sesión: terapia individual 65 €, de pareja o familiar 75 €. Sesiones de 60 minutos en Pamplona u online, sin cuotas ni permanencias.";
 
 const serviceByName = (name: string) => {
 	const service = services.find((item) => item.name === name);
@@ -111,8 +111,13 @@ const includes = [
 	},
 ];
 
-// Payment and cancellation terms as confirmed by María.
+// Payment and cancellation terms as confirmed by María. The price answer is
+// built from `services`, so it always matches the cards above.
 const faqs = [
+	{
+		question: "¿Cuánto cuesta ir al psicólogo en Pamplona?",
+		answer: `En mi consulta, la terapia individual y la psicología perinatal cuestan <strong>${individual.price}</strong> por sesión, y la terapia de pareja o familiar, <strong>${couple.price}</strong>. Todas las sesiones duran ${individual.duration} y el precio es el mismo en Pamplona y online.`,
+	},
 	{
 		question: "¿Cómo se pagan las sesiones?",
 		answer:
@@ -210,7 +215,7 @@ const isPending = (value: string) => value.startsWith("[PENDIENTE");
 	<Section>
 		<div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
 			<SectionHeader
-				title="Pago y cancelación"
+				title="Precio, pago y cancelación"
 				layout="stack"
 				class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
 			>
