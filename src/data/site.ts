@@ -97,7 +97,7 @@ export const navLinks = [
 
 // Single source for services: services index, home, pricing and the contact
 // form. Prices and durations come from main (60 min; 65 € individual,
-// 75 € couple/family). Online is a modality available for every service, so
+// 75 € couple, 95 € family). Online is a modality available for every service, so
 // it is not listed here; see `onlineLink`.
 interface Service {
 	name: string;
@@ -133,7 +133,7 @@ export const services: Service[] = [
 		icon: "diversity_1",
 		summary:
 			"Para familias con tensiones de convivencia, cambios de etapa, separaciones o pérdidas.",
-		price: "75 €",
+		price: "95 €",
 		duration: "60 minutos",
 	},
 	{
@@ -141,7 +141,7 @@ export const services: Service[] = [
 		href: "/servicios/psicologia-perinatal/",
 		icon: "child_care",
 		summary:
-			"Para el embarazo, el posparto y la crianza: miedos, tristeza, pérdida gestacional, cansancio, culpa o desacuerdos educativos.",
+			"Para la infertilidad, el embarazo, el posparto y la crianza: miedos, tristeza, pérdida gestacional, cansancio, culpa o desacuerdos educativos.",
 		price: "65 €",
 		duration: "60 minutos",
 	},

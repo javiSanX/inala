@@ -37,7 +37,7 @@ Approach: integrative and evidence-based, with a trusting, non-judgemental relat
 
 ## Capabilities and Constraints
 
-- Services: Terapia Individual (65 €, 60 min), Terapia de Pareja (75 €, 60 min), Terapia Familiar (75 €, 60 min), Psicología Perinatal y Crianza (65 €, 60 min). The single source is `src/data/site.ts`.
+- Services: Terapia Individual (65 €, 60 min), Terapia de Pareja (75 €, 60 min), Terapia Familiar (95 €, 60 min), Psicología Perinatal y Crianza (65 €, 60 min). The single source is `src/data/site.ts`.
 - No booking system, payments or patient area. The form only prepares an email.
 - The practice does not handle emergencies. The crisis notice (024 / 112) has to stay visible wherever it matters.
 - Mental-health domain: never invent claims, credentials, results, statistics, testimonials or prices. Mark any gap as `[PENDIENTE: ...]`.

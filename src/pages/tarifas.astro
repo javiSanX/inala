@@ -20,7 +20,7 @@ import Layout from "../layouts/Layout.astro";
 const title = "Precios de psicólogo en Pamplona y online | Inala";
 
 const description =
-	"Precio por sesión: terapia individual 65 €, de pareja o familiar 75 €. Sesiones de 60 minutos en Pamplona u online, sin cuotas ni permanencias.";
+	"Precio por sesión: terapia individual 65 €, de pareja 75 € y familiar 95 €. Sesiones de 60 minutos en Pamplona u online, sin cuotas ni permanencias.";
 
 const serviceByName = (name: string) => {
 	const service = services.find((item) => item.name === name);
@@ -84,7 +84,7 @@ const plans = [
 		duration: perinatal.duration,
 		modality: "Presencial en Pamplona u online",
 		bullets: [
-			"Embarazo, posparto y pérdida gestacional",
+			"Infertilidad, embarazo, posparto y pérdida gestacional",
 			"Cansancio, culpa y autoexigencia",
 			"Límites, rabietas y desacuerdos de crianza",
 		],
@@ -116,7 +116,7 @@ const includes = [
 const faqs = [
 	{
 		question: "¿Cuánto cuesta ir al psicólogo en Pamplona?",
-		answer: `En mi consulta, la terapia individual y la psicología perinatal cuestan <strong>${individual.price}</strong> por sesión, y la terapia de pareja o familiar, <strong>${couple.price}</strong>. Todas las sesiones duran ${individual.duration} y el precio es el mismo en Pamplona y online.`,
+		answer: `En mi consulta, la terapia individual y la psicología perinatal cuestan <strong>${individual.price}</strong> por sesión, la terapia de pareja, <strong>${couple.price}</strong>, y la terapia familiar, <strong>${family.price}</strong>. Todas las sesiones duran ${individual.duration} y el precio es el mismo en Pamplona y online.`,
 	},
 	{
 		question: "¿Cómo se pagan las sesiones?",

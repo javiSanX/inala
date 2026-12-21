@@ -34,7 +34,7 @@ const pages = [
 	{
 		name: "Tarifas",
 		href: "/tarifas/",
-		text: "Terapia individual 65 €, de pareja o familiar 75 €. Sesiones de 60 minutos en Pamplona u online por videollamada, sin cuotas ni permanencias.",
+		text: "Terapia individual 65 €, de pareja 75 € y familiar 95 €. Sesiones de 60 minutos en Pamplona u online por videollamada, sin cuotas ni permanencias.",
 	},
 	{
 		name: "Contacto",

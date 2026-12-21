@@ -21,7 +21,7 @@ import { serviceSchema } from "../../lib/schema";
 const title = "Psicóloga perinatal en Pamplona: embarazo y posparto | Inala";
 
 const description =
-	"Psicología perinatal en Pamplona y online: apoyo en el embarazo, el posparto y la pérdida gestacional, y acompañamiento en la crianza. Sesiones de 60 minutos.";
+	"Psicología perinatal en Pamplona y online: apoyo en la infertilidad, el embarazo, el posparto y la pérdida gestacional, y acompañamiento en la crianza. Sesiones de 60 minutos.";
 
 const sessionSteps = [
 	{
@@ -48,6 +48,11 @@ const sessionSteps = [
 
 const audiences: { icon: IconName; title: string; text: string }[] = [
 	{
+		icon: "hourglass_empty",
+		title: "Cuando el embarazo no llega",
+		text: "Cuando la búsqueda de un embarazo se alarga, tanto si es el primero como si ya tenéis un hijo y el siguiente no llega, con la espera, la incertidumbre y el desgaste que eso trae.",
+	},
+	{
 		icon: "eco",
 		title: "Durante el embarazo",
 		text: "Cuando la ilusión convive con miedos, ansiedad o cambios emocionales que no esperabas, o cuando el embarazo llega después de una pérdida o en un momento difícil.",
@@ -60,7 +65,7 @@ const audiences: { icon: IconName; title: string; text: string }[] = [
 	{
 		icon: "healing",
 		title: "Tras una pérdida gestacional",
-		text: "Cuando necesitas un espacio para el duelo por un embarazo que no llegó a término, a tu ritmo y sin que nadie le quite importancia a lo que sientes.",
+		text: "Cuando necesitas un espacio para el duelo por la pérdida de tu bebé durante el embarazo, en el parto o en las horas siguientes al nacimiento, a tu ritmo y sin que nadie le quite importancia a lo que sientes.",
 	},
 ];
 
@@ -78,7 +83,7 @@ const problems: { icon: IconName; title: string; text: string }[] = [
 	{
 		icon: "volunteer_activism",
 		title: "Duelo por pérdida gestacional",
-		text: "Dar lugar al dolor de la pérdida, también cuando el entorno no sabe cómo acompañarlo, y encontrar una forma de seguir adelante.",
+		text: "Dar lugar al dolor de la pérdida, sea durante el embarazo, en el parto o poco después, también cuando el entorno no sabe cómo acompañarlo, y encontrar una forma de seguir adelante.",
 	},
 	{
 		icon: "battery_alert",
@@ -110,9 +115,14 @@ const faqs = [
 			"Si la tristeza, la ansiedad o la sensación de no poder con todo duran más de unas semanas, si te cuesta conectar con tu bebé o si notas que no te reconoces, merece la pena consultar. Si tienes pensamientos de hacerte daño, pide ayuda de inmediato: llama al <strong>024</strong> (gratuito, 24 horas) o al <strong>112</strong>.",
 	},
 	{
+		question: "¿Puedo consultar si nos está costando conseguir un embarazo?",
+		answer:
+			"Sí. Acompaño la infertilidad tanto cuando se busca el primer embarazo como cuando cuesta conseguir el segundo (infertilidad secundaria). Trabajamos la espera, la incertidumbre y la frustración, y cómo os está afectando a ti y a la pareja.",
+	},
+	{
 		question: "¿Acompañas el duelo por una pérdida gestacional?",
 		answer:
-			"Sí. Acompaño el duelo por una pérdida gestacional o perinatal, a tu ritmo y sin presiones, también cuando el entorno no reconoce la pérdida o cuando os afecta de forma distinta a cada miembro de la pareja.",
+			"Sí. Acompaño el duelo por una pérdida gestacional o perinatal, durante el embarazo, en el parto o en las horas siguientes al nacimiento, a tu ritmo y sin presiones, también cuando el entorno no reconoce la pérdida o cuando os afecta de forma distinta a cada miembro de la pareja.",
 	},
 	{
 		question:
@@ -177,8 +187,8 @@ const schema = [
 			>
 		</Fragment>
 		<p class="max-w-xl text-lead text-ink-muted">
-			Un acompañamiento cercano en el embarazo, el posparto, la pérdida
-			gestacional y la crianza, para hablar sin juicios del miedo, el cansancio y
+			Un acompañamiento cercano cuando el embarazo no llega, en el embarazo y
+			el posparto, tras una pérdida gestacional y en la crianza, para hablar sin juicios del miedo, el cansancio y
 			la culpa, y cuidar de ti y de tu bebé.
 		</p>
 
@@ -214,7 +224,7 @@ const schema = [
 		<SectionHeader size="large">
 			<Fragment slot="title">¿Para quién es la psicología perinatal?</Fragment>
 		</SectionHeader>
-		<ul class="mt-24 grid gap-x-12 gap-y-20 lg:grid-cols-3">
+		<ul class="mt-24 grid gap-x-12 gap-y-20 md:grid-cols-2">
 			{
 				audiences.map((audience, index) => (
 					<li
