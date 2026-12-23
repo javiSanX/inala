@@ -24,7 +24,7 @@
 			"statusCode": 301
 		},
 		{
-			"source": "/blog/author/Maria%20Sanchez",
+			"source": "/blog/author/Maria%20Sanchez{/}?",
 			"destination": "/blog/",
 			"statusCode": 301
 		},
@@ -39,7 +39,7 @@
 			"statusCode": 301
 		},
 		{
-			"source": "/blog/Guia_de_supervivencia_navide%C3%B1a",
+			"source": "/blog/Guia_de_supervivencia_navide%C3%B1a{/}?",
 			"destination": "/blog/guia-de-supervivencia-navidena/",
 			"statusCode": 301
 		},
@@ -54,7 +54,7 @@
 			"statusCode": 301
 		},
 		{
-			"source": "/pol%C3%ADtica-de-privacidad",
+			"source": "/pol%C3%ADtica-de-privacidad{/}?",
 			"destination": "/politica-de-privacidad/",
 			"statusCode": 301
 		},
