@@ -46,11 +46,15 @@ const relatedLinks = [
 const textLink =
 	"group inline-flex min-h-11 items-center gap-2 text-small font-semibold text-teal underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-teal-strong hover:decoration-current";
 
-const date = pubDate.toLocaleDateString("es-ES", {
-	day: "numeric",
-	month: "long",
-	year: "numeric",
-});
+const formatDate = (value: Date) =>
+	value.toLocaleDateString("es-ES", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	});
+const date = formatDate(pubDate);
+// Shown only when the post records a real revision date.
+const updated = updatedDate ? formatDate(updatedDate) : undefined;
 
 // Article data for search engines, taken from the post itself.
 const site = Astro.site ?? Astro.url;
@@ -118,6 +122,15 @@ const schema = [
 					<p class="text-label font-semibold text-ink-muted">
 						{author} · <time datetime={pubDate.toISOString()}>{date}</time>
 					</p>
+						{
+							updatedDate && (
+								<>
+									{" "}
+									· Actualizado el{" "}
+									<time datetime={updatedDate.toISOString()}>{updated}</time>
+								</>
+							)
+						}
 				</header>
 			</div>
 			{
