@@ -26,6 +26,7 @@ import {
 	address,
 	addressCenter,
 	addressCity,
+	childLink,
 	contactHref,
 	ctaLabel,
 	licenseNumber,
@@ -310,7 +311,7 @@ const arrow =
 					</div>
 					<ul class="mt-10 flex flex-col">
 						{
-							services.map((service, index) => (
+							[...services, childLink].map((service, index) => (
 								<li
 									class="reveal-pop"
 									data-reveal

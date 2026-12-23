@@ -149,10 +149,13 @@ export const services: Service[] = [
 
 // Sessions with children and teenagers are individual therapy (same price),
 // so the page is not in `services`; menus list it after the services.
+// `summary` is the page's opening paragraph; the home lists it with the services.
 export const childLink = {
 	name: "Psicología infantil y adolescente",
 	href: "/servicios/psicologia-infantil/",
-	icon: "child_care",
+	icon: "child_care" as IconName,
+	summary:
+		"Un espacio a la medida de niños y adolescentes, en mi consulta de Pamplona, para entender lo que les pasa y acompañarles contando con la familia durante todo el proceso.",
 };
 
 // Online is how the sessions happen, not a separate service: menus list it

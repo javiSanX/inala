@@ -1,4 +1,5 @@
 import {
+	childLink,
 	onlineLink,
 	postalAddress,
 	serviceMenuLinks,
@@ -14,8 +15,11 @@ export function serviceSchema(href: string, description: string, site: URL) {
 	if (!link) throw new Error(`Unknown service "${href}"`);
 	const home = new URL("/", site).href;
 	const url = new URL(href, site).href;
+	// Child and teen sessions are individual therapy, so they share its price.
+	const priceHref =
+		href === childLink.href ? "/servicios/terapia-individual/" : href;
 	const price = services
-		.find((item) => item.href === href)
+		.find((item) => item.href === priceHref)
 		?.price.match(/^(\d+) €$/)?.[1];
 	return {
 		"@type": "Service",

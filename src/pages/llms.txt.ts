@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import {
 	address,
 	addressCity,
+	childLink,
 	crisisNotice,
 	email,
 	legalLinks,
@@ -44,6 +45,10 @@ const pages = [
 ];
 
 const extraServices = [
+	{
+		...childLink,
+		text: "Psicología infantil y para adolescentes en Pamplona: con los más pequeños, a través del juego y contando con los padres. Sesiones de 60 minutos.",
+	},
 	{
 		...onlineLink,
 		text: "Terapia psicológica online por videollamada segura con María Sánchez, psicóloga general sanitaria. Combinable con la consulta presencial en Pamplona.",
