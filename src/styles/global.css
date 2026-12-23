@@ -19,6 +19,13 @@
 	}
 }
 
+/* Short phone screens (375x667, 360x740): fixed overlays keep to the minimum. */
+@custom-variant short {
+	@media (height < 46.25rem) {
+		@slot;
+	}
+}
+
 @custom-variant group-hover-fine {
 	@media (hover: hover) and (pointer: fine) {
 		&:is(:where(.group):hover *) {

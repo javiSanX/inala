@@ -13,10 +13,10 @@ const small =
 	id="cookie-banner"
 	aria-label="Aviso de cookies"
 	data-cookie-name={consentCookieName}
-	class="on-dark fixed inset-x-4 bottom-4 z-50 rounded-frame bg-cypress p-5 text-on-dark shadow-float transition-[opacity,translate] duration-300 ease-out not-data-open:pointer-events-none not-data-open:translate-y-4 not-data-open:opacity-0 motion-reduce:transition-none sm:left-auto sm:max-w-md max-sm:inset-x-3 max-sm:bottom-3 max-sm:p-4"
+	class="on-dark fixed inset-x-4 bottom-4 z-50 rounded-frame bg-cypress p-5 text-on-dark shadow-float transition-[opacity,translate] duration-300 ease-out not-data-open:pointer-events-none not-data-open:translate-y-4 not-data-open:opacity-0 motion-reduce:transition-none sm:left-auto sm:max-w-md max-sm:inset-x-3 max-sm:bottom-3 max-sm:p-4 short:bottom-2 short:p-3 max-sm:short:inset-x-2"
 	hidden
 >
-	<p class="text-small">
+	<p class="text-small short:leading-snug">
 		Uso cookies técnicas para que la web funcione y, si lo aceptas, cookies de análisis
 		para saber qué páginas se leen. No uso cookies publicitarias.{" "}
 		<a
@@ -26,7 +26,7 @@ const small =
 			>Más información sobre cookies</a
 		>
 	</p>
-	<div class="mt-4 flex flex-wrap gap-2 max-sm:mt-3 max-sm:flex-nowrap">
+	<div class="mt-4 flex flex-wrap gap-2 max-sm:mt-3 max-sm:flex-nowrap short:mt-2">
 		<button type="button" data-cookie-action="accept" class={`${small} bg-seafoam text-cypress hover:bg-seafoam-soft`}>
 			Aceptar
 		</button>
