@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*credentials*.json
+*token*.json
+seo/data/raw/
+seo/data/processed/
+seo/*.csv
+*.tmp
+*.log
