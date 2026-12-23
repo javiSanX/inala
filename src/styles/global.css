@@ -246,27 +246,28 @@
 
 		/* Home intro (HeroIntro.astro), after upscayl.org: the name rises out of a
 		   blur on white, a seafoam circle opens from the centre and swallows it,
-		   then the layer fades onto the hero. Once per session; the hero's copy
+		   then the layer fades onto the hero, all within 900ms so the hero is not
+		   held back. Once per session; the hero's copy
 		   waits for it, and children marked data-enter come in from that side. */
 		:root:has(.hero-intro):not([data-intro="seen"]) {
-			--hero-start: 2300ms;
+			--hero-start: 700ms;
 			/* The background animation starts with the copy and plays in full (PageHero.astro). */
 			--hero-video-start: var(--hero-start);
 		}
 
 		:root:not([data-intro="seen"]) .hero-intro {
 			display: grid;
-			animation: intro-out 600ms var(--ease-out) 2200ms forwards;
+			animation: intro-out 250ms var(--ease-out) 650ms forwards;
 		}
 
 		.hero-intro-title {
 			animation:
-				intro-title-in 1100ms var(--ease-out) 100ms both,
-				intro-title-out 500ms var(--ease-out) 1500ms forwards;
+				intro-title-in 450ms var(--ease-out) both,
+				intro-title-out 250ms var(--ease-out) 450ms forwards;
 		}
 
 		.hero-intro-circle {
-			animation: intro-circle 1000ms var(--ease-in-out) 1400ms both;
+			animation: intro-circle 450ms var(--ease-in-out) 300ms both;
 		}
 
 		.hero-copy > [data-enter="left"] {
@@ -280,8 +281,8 @@
 		@keyframes intro-title-in {
 			from {
 				opacity: 0;
-				transform: translateY(60px);
-				filter: blur(10px);
+				transform: translateY(24px);
+				filter: blur(6px);
 			}
 		}
 
