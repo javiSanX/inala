@@ -28,7 +28,6 @@ export function serviceSchema(href: string, description: string, site: URL) {
 		serviceType: "Psicoterapia",
 		description,
 		url,
-		inLanguage: "es-ES",
 		provider: { "@id": `${home}#consulta` },
 		// Online sessions happen by video call, so they are not tied to the city.
 		...(href === onlineLink.href
