@@ -15,6 +15,7 @@ import {
 	address,
 	addressCenter,
 	addressCity,
+	childLink,
 	crisisNotice,
 	email,
 	googleBusinessUrl,
@@ -55,14 +56,12 @@ const privacyHref =
 	legalLinks.find((link) => link.name === "Política de privacidad")?.href ??
 	"/";
 
-// Same names as the rest of the site, plus a general enquiry option that also
-// covers the fear-of-flying workshop.
+// Same names as the rest of the site (services plus the child and teen page),
+// plus a general enquiry option that also covers the fear-of-flying workshop.
+// Six choices fill two rows of three, so none spans two columns.
 const services = [
-	...siteServices.map((service) => ({ label: service.name, wide: false })),
-	{
-		label: "Consulta general, información o taller de miedo a volar",
-		wide: true,
-	},
+	...[...siteServices, childLink].map((service) => ({ label: service.name })),
+	{ label: "Consulta general, información o taller de miedo a volar" },
 ];
 
 const modalities = [
@@ -97,7 +96,7 @@ const faqs = [
 		question:
 			"¿Qué confidencialidad tienen los datos que envío por este formulario?",
 		answer:
-			"Todo lo que me cuentes está protegido por el secreto profesional y se trata conforme al RGPD. Si prefieres no dar detalles por escrito, basta con tu nombre y tu teléfono.",
+			"Todo lo que me cuentes está protegido por el secreto profesional y se trata conforme al RGPD. Si prefieres no dar detalles por escrito, basta con tu nombre y tu correo electrónico.",
 	},
 	{
 		question: "¿Cuánto tardas en responder?",
@@ -242,7 +241,11 @@ const faqs = [
 						modalidad.
 					</p>
 				</div>
-				<form id="contact-booking-form" class="mt-10 flex flex-col gap-8">
+				<form
+					id="contact-booking-form"
+					class="mt-10 flex flex-col gap-8"
+					method="post"
+				>
 					<fieldset class="flex flex-col gap-3">
 						<legend class={groupLegend}>
 							1. ¿Qué servicio te interesa? <span aria-hidden="true">*</span>
@@ -250,9 +253,7 @@ const faqs = [
 						<div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
 							{
 								services.map((service) => (
-									<label
-										class:list={["cursor-pointer", { "sm:col-span-2": service.wide }]}
-									>
+									<label class="cursor-pointer">
 										<input
 											class="peer sr-only"
 											name="service_type"
@@ -378,12 +379,25 @@ const faqs = [
 					<div class="flex flex-col gap-3">
 						<button
 							class:list={[buttonClass(), "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:self-start"]}
+							disabled
 							type="submit"
 							><Icon name="send" /><span data-label>Enviar y solicitar cita</span></button
 						>
+						<noscript>
+							<p class="text-small text-ink">
+								Para enviar el formulario necesitas activar JavaScript. También
+								puedes escribirme a <a
+									class="font-semibold text-teal underline underline-offset-4 hover:text-teal-strong"
+									href={`mailto:${email}`}>{email}</a
+								> o por <a
+									class="font-semibold text-teal underline underline-offset-4 hover:text-teal-strong"
+									href={whatsappUrl}>WhatsApp</a
+								>.
+							</p>
+						</noscript>
 						<p class="text-label text-ink-muted">
 							Si prefieres no dar detalles por escrito, basta con tu nombre y tu
-							teléfono.
+							correo electrónico.
 						</p>
 					</div>
 				</form>
@@ -649,6 +663,10 @@ const faqs = [
 		if (submitLabel) submitLabel.textContent = idleLabel;
 		openToast(ok ? "success" : "error");
 	});
+	// The button ships disabled, so without this script the form cannot fall
+	// back to a native submit that would put personal data in a URL.
+	if (submit) submit.disabled = false;
+
 	for (const button of document.querySelectorAll<HTMLButtonElement>(
 		".copy-email",
 	)) {
