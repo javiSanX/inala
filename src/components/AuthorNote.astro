@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import profileImage from "../assets/images/maria2.webp";
+import { licenseNumber, therapistName } from "../data/site";
+
+// Who writes the posts and who sees you on the service pages: name, licence
+// and a link to the full profile. The photo is decorative because the name
+// sits right next to it.
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["flex items-center gap-4", className]}>
+	<Image
+		src={profileImage}
+		alt=""
+		widths={[64, 128]}
+		sizes="64px"
+		class="size-16 shrink-0 rounded-full object-cover"
+	/>
+	<p class="text-small text-ink-muted">
+		<span class="font-semibold text-ink">{therapistName}</span> · Psicóloga
+		general sanitaria, Nº col. {licenseNumber}.{" "}
+		<a
+			href="/sobre-mi/"
+			class="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4 transition-[color] duration-200 hover:text-teal-strong"
+			>Sobre mí</a
+		>
+	</p>
+</div>

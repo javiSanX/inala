@@ -1,6 +1,7 @@
 ---
 import { getImage, Image } from "astro:assets";
 import { getCollection, getEntries, render } from "astro:content";
+import AuthorNote from "../../components/AuthorNote.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Button from "../../components/ui/Button.astro";
 import Icon from "../../components/ui/Icon.astro";
@@ -121,7 +122,6 @@ const schema = [
 					{subtitle && <p class="text-lead text-ink-muted">{subtitle}</p>}
 					<p class="text-label font-semibold text-ink-muted">
 						{author} · <time datetime={pubDate.toISOString()}>{date}</time>
-					</p>
 						{
 							updatedDate && (
 								<>
@@ -131,6 +131,7 @@ const schema = [
 								</>
 							)
 						}
+					</p>
 				</header>
 			</div>
 			{
@@ -151,6 +152,11 @@ const schema = [
 			<div class="prose-inala mx-auto mt-12 max-w-reading">
 				<Content />
 			</div>
+			{
+				author === therapistName && (
+					<AuthorNote class="mx-auto mt-12 max-w-reading border-t border-line pt-8" />
+				)
+			}
 			<aside
 				class="mx-auto mt-20 flex max-w-reading flex-col gap-5 border-t border-line pt-10"
 				aria-labelledby="post-cta"
