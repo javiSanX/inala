@@ -1,88 +1,88 @@
 {
-  "skills": {
-    "accessibility": {
-      "computedHash": "",
-      "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry"
-    },
-    "analytics-monthly-report": {
-      "commit": "46a7c693501eb691d6f57cd6c081f6b48ebd4e10",
-      "computedHash": "90870cd225bcf779b980f6219fb67a57382436e8a5d99d4d74f4a291de19e2fd",
-      "skillPath": "skills/analytics-monthly-report/SKILL.md",
-      "source": "javiSanX/web-skills",
-      "sourceType": "github"
-    },
-    "animate": {
-      "computedHash": "",
-      "skillPath": "skills/animate/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "animation-performance": {
-      "computedHash": "",
-      "skillPath": "skills/animation-performance/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "astro": {
-      "computedHash": "",
-      "source": "astrolicious/agent-skills",
-      "sourceType": "autoskills-registry"
-    },
-    "auditoria-seo-gsc": {
-      "commit": "46a7c693501eb691d6f57cd6c081f6b48ebd4e10",
-      "computedHash": "6f425d5719d40de6dc27fc714f0537b72bf8dd76cb2c5dfb7de261c9777c5023",
-      "skillPath": "skills/auditoria-seo-gsc/SKILL.md",
-      "source": "javiSanX/web-skills",
-      "sourceType": "github"
-    },
-    "bun": {
-      "computedHash": "",
-      "source": "midudev/autoskills",
-      "sourceType": "autoskills-registry"
-    },
-    "impeccable": {
-      "computedHash": "",
-      "skillPath": "SKILL.md",
-      "source": "pbakaus/impeccable",
-      "sourceType": "github"
-    },
-    "improve-animations": {
-      "computedHash": "",
-      "skillPath": "skills/improve-animations/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "modern-web-guidance": {
-      "commit": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
-      "computedHash": "d9f3ceba8b5c77b12ae6f852932a349843ce086d03ce76ab5e2257e7e5acd16d",
-      "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github"
-    },
-    "review-animations": {
-      "computedHash": "",
-      "skillPath": "skills/review-animations/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "seo": {
-      "computedHash": "",
-      "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry"
-    },
-    "tailwind-css-patterns": {
-      "computedHash": "",
-      "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "autoskills-registry"
-    },
-    "web-copy-ux-audit": {
-      "commit": "46a7c693501eb691d6f57cd6c081f6b48ebd4e10",
-      "computedHash": "b4862b73a6947ea3e0cef7921e4cf61c10c61184c986a332207f3cb562c62ce4",
-      "skillPath": "skills/web-copy-ux-audit/SKILL.md",
-      "source": "javiSanX/web-skills",
-      "sourceType": "github"
-    }
-  },
-  "version": 2
+	"skills": {
+		"accessibility": {
+			"computedHash": "",
+			"source": "addyosmani/web-quality-skills",
+			"sourceType": "autoskills-registry"
+		},
+		"analytics-monthly-report": {
+			"commit": "46a7c693501eb691d6f57cd6c081f6b48ebd4e10",
+			"computedHash": "90870cd225bcf779b980f6219fb67a57382436e8a5d99d4d74f4a291de19e2fd",
+			"skillPath": "skills/analytics-monthly-report/SKILL.md",
+			"source": "javiSanX/web-skills",
+			"sourceType": "github"
+		},
+		"animate": {
+			"computedHash": "",
+			"skillPath": "skills/animate/SKILL.md",
+			"source": "emilkowalski/skills",
+			"sourceType": "github"
+		},
+		"animation-performance": {
+			"computedHash": "",
+			"skillPath": "skills/animation-performance/SKILL.md",
+			"source": "emilkowalski/skills",
+			"sourceType": "github"
+		},
+		"astro": {
+			"computedHash": "",
+			"source": "astrolicious/agent-skills",
+			"sourceType": "autoskills-registry"
+		},
+		"auditoria-seo-gsc": {
+			"commit": "d91e08d54400364ebdd13708364f09f7ce213909",
+			"computedHash": "f297ccaebd2581b01e56d308e03ca5301f08c3da7fce0f2cb3437c6419e70964",
+			"skillPath": "skills/auditoria-seo-gsc/SKILL.md",
+			"source": "javiSanX/web-skills",
+			"sourceType": "github"
+		},
+		"bun": {
+			"computedHash": "",
+			"source": "midudev/autoskills",
+			"sourceType": "autoskills-registry"
+		},
+		"impeccable": {
+			"computedHash": "",
+			"skillPath": "SKILL.md",
+			"source": "pbakaus/impeccable",
+			"sourceType": "github"
+		},
+		"improve-animations": {
+			"computedHash": "",
+			"skillPath": "skills/improve-animations/SKILL.md",
+			"source": "emilkowalski/skills",
+			"sourceType": "github"
+		},
+		"modern-web-guidance": {
+			"commit": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
+			"computedHash": "d9f3ceba8b5c77b12ae6f852932a349843ce086d03ce76ab5e2257e7e5acd16d",
+			"skillPath": "skills/modern-web-guidance/SKILL.md",
+			"source": "GoogleChrome/modern-web-guidance",
+			"sourceType": "github"
+		},
+		"review-animations": {
+			"computedHash": "",
+			"skillPath": "skills/review-animations/SKILL.md",
+			"source": "emilkowalski/skills",
+			"sourceType": "github"
+		},
+		"seo": {
+			"computedHash": "",
+			"source": "addyosmani/web-quality-skills",
+			"sourceType": "autoskills-registry"
+		},
+		"tailwind-css-patterns": {
+			"computedHash": "",
+			"source": "giuseppe-trisciuoglio/developer-kit",
+			"sourceType": "autoskills-registry"
+		},
+		"web-copy-ux-audit": {
+			"commit": "46a7c693501eb691d6f57cd6c081f6b48ebd4e10",
+			"computedHash": "b4862b73a6947ea3e0cef7921e4cf61c10c61184c986a332207f3cb562c62ce4",
+			"skillPath": "skills/web-copy-ux-audit/SKILL.md",
+			"source": "javiSanX/web-skills",
+			"sourceType": "github"
+		}
+	},
+	"version": 2
 }

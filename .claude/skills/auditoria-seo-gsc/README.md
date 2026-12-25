@@ -18,7 +18,8 @@ Después abre Claude Code en la raíz del proyecto y ejecuta:
 ## Requisitos
 - Acceso de lectura a la propiedad correcta de Google Search Console.
 - Credenciales DataForSEO para keyword research, SERP, competidores, backlinks u OnPage.
-- Opcionales: GA4 Data API, BigQuery Bulk Export, Google Business Profile, crawler y PageSpeed Insights.
+- Clave de API de Google (`GOOGLE_API_KEY`) para CrUX y PageSpeed Insights (Core Web Vitals).
+- Opcionales: GA4 Data API (conversiones por página), BigQuery Bulk Export, Google Business Profile y crawler.
 
 ## Credenciales
 Configura localmente, nunca en el chat ni en Git:
@@ -38,5 +39,5 @@ Consulta `references/api-reference.md` antes de implementar endpoints. Los nombr
 - No edita ni despliega sin aprobación explícita.
 - Controla el presupuesto de DataForSEO.
 - Diferencia métricas reales de GSC de estimaciones DataForSEO.
-- Declara los informes de GSC que requieren exportación manual.
+- Pide al inicio las exportaciones manuales de GSC (indexación, rastreo, enlaces) y declara las que falten como limitación.
 - Guarda informe y datos de forma trazable.
