@@ -2,6 +2,7 @@
 title: 'Ansiedad en el embarazo: por qué aparece y cómo manejarla'
 subtitle: 'Cuándo la preocupación es normal, cuándo empieza a pesar demasiado y qué te ayuda a vivir el embarazo con más calma.'
 pubDate: 2026-12-20T10:00:00.000Z
+updatedDate: 2026-12-24
 author: María Sánchez
 description: 'Preocuparse en el embarazo es normal, pero a veces la ansiedad ocupa demasiado. Por qué aparece, qué ayuda a manejarla y cuándo pedir apoyo psicológico.'
 services:
@@ -9,6 +10,17 @@ services:
   - /servicios/terapia-online
 related:
   - depresion-posparto
+references:
+  - citation: 'Dennis, C.-L., Falah-Hassani, K. y Shiri, R. (2017). Prevalence of antenatal and postnatal anxiety: Systematic review and meta-analysis. The British Journal of Psychiatry, 210(5), 315-323.'
+    url: 'https://doi.org/10.1192/bjp.bp.116.187179'
+  - citation: 'Grupo de trabajo de la Guía de Práctica Clínica de atención en el embarazo y puerperio (2014). Guía de práctica clínica de atención en el embarazo y puerperio. Ministerio de Sanidad, Servicios Sociales e Igualdad; Agencia de Evaluación de Tecnologías Sanitarias de Andalucía. Guías de Práctica Clínica en el SNS: AETSA 2011/10.'
+    url: 'https://www.sanidad.gob.es/organizacion/sns/planCalidadSNS/pdf/GPC_de_embarazo_y_puerperio.pdf'
+  - citation: 'Hunter, A., Tussis, L. y MacBeth, A. (2017). The presence of anxiety, depression and stress in women and their partners during pregnancies following perinatal loss: A meta-analysis. Journal of Affective Disorders, 223, 153-164.'
+    url: 'https://doi.org/10.1016/j.jad.2017.07.004'
+  - citation: 'NHS (2026). Anxiety in pregnancy.'
+    url: 'https://www.nhs.uk/pregnancy/mental-health-in-pregnancy-and-after-the-birth/anxiety-in-pregnancy/'
+  - citation: 'National Institute for Health and Care Excellence (2014, actualizada en 2020). Antenatal and postnatal mental health: Clinical management and service guidance (CG192).'
+    url: 'https://www.nice.org.uk/guidance/cg192'
 ---
 
 ## Preocuparse es normal
@@ -39,11 +51,11 @@ En consulta, muchas de las preocupaciones giran en torno a temas parecidos:
 
 ## Qué te puede ayudar
 
-- **Informarte, pero con medida.** Elige pocas fuentes fiables y lleva tus dudas a tu matrona o tu ginecólogo. Buscar síntomas sin parar suele aumentar la ansiedad en lugar de calmarla.
-- **Respirar despacio.** Unos minutos de respiración lenta, alargando la exhalación, ayudan a que el cuerpo salga del estado de alerta.
-- **Darle un lugar a la preocupación.** Escribir lo que te inquieta, o reservar un momento del día para pensar en ello, evita que se cuele en todo.
+- **Informarte, pero con medida.** Elige pocas fuentes fiables y lleva tus dudas a tu matrona o tu ginecólogo. Buscar síntomas sin parar a veces deja más dudas que respuestas.
+- **Respirar despacio.** Unos minutos de respiración lenta pueden ayudarte a relajarte.
+- **Darle un lugar a la preocupación.** Escribir lo que te inquieta, o reservar un momento del día para pensar en ello, a algunas personas les ayuda a que no se cuele en todo.
 - **Compartirlo.** Hablarlo con tu pareja, con personas de confianza o con otras madres hace que el miedo pese menos.
-- **Prepararte para el parto** con la información y los recursos de tu centro de salud. Saber qué puede pasar y qué opciones tienes devuelve parte de la sensación de control.
+- **Prepararte para el parto** con la información y los recursos de tu centro de salud. Saber qué puede pasar y qué opciones tienes puede ayudarte a sentirte más preparada.
 - **Cuidar lo básico**: descanso, alimentación, moverte en la medida de lo posible y espacios para ti.
 
 ## ¿Cuándo pedir ayuda?

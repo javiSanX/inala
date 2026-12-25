@@ -2,13 +2,24 @@
 title: 'Cómo superar la ansiedad social: 5 técnicas prácticas'
 subtitle: 'En qué se diferencia de la timidez y cinco técnicas para manejar el miedo a ser juzgado.'
 pubDate: 2025-11-24T09:00:00.000Z
-updatedDate: 2026-12-20
+updatedDate: 2026-12-24
 author: María Sánchez
-description: 'La ansiedad social es un miedo intenso a ser observado y juzgado. 5 técnicas basadas en la TCC y el mindfulness para gestionar el miedo social.'
+description: 'La ansiedad social es un miedo intenso a ser observado y juzgado. 5 técnicas inspiradas en la terapia cognitivo-conductual para gestionar el miedo social.'
 image: ../../assets/blog/como-superar-la-ansiedad.webp
 imageAlt: 'Mujer incómoda con una bebida en la mano en medio de una fiesta llena de gente que ríe.'
 services:
   - /servicios/terapia-individual
+references:
+  - citation: 'Goldin, P. R., Morrison, A., Jazaieri, H., Brozovich, F., Heimberg, R. y Gross, J. J. (2016). Group CBT versus MBSR for social anxiety disorder: A randomized controlled trial. Journal of Consulting and Clinical Psychology, 84(5), 427-437.'
+    url: 'https://doi.org/10.1037/ccp0000092'
+  - citation: 'Heiser, N. A., Turner, S. M. y Beidel, D. C. (2003). Shyness: Relationship to social phobia and other psychiatric disorders. Behaviour Research and Therapy, 41(2), 209-221.'
+    url: 'https://doi.org/10.1016/s0005-7967(02)00003-7'
+  - citation: 'Mayo-Wilson, E., Dias, S., Mavranezouli, I., Kew, K., Clark, D. M., Ades, A. E. y Pilling, S. (2014). Psychological and pharmacological interventions for social anxiety disorder in adults: A systematic review and network meta-analysis. The Lancet Psychiatry, 1(5), 368-376.'
+    url: 'https://doi.org/10.1016/S2215-0366(14)70329-3'
+  - citation: 'National Institute for Health and Care Excellence (2013). Social anxiety disorder: Recognition, assessment and treatment (CG159).'
+    url: 'https://www.nice.org.uk/guidance/cg159'
+  - citation: 'Werner, K. H., Jazaieri, H., Goldin, P. R., Ziv, M., Heimberg, R. G. y Gross, J. J. (2012). Self-compassion and social anxiety disorder. Anxiety, Stress & Coping, 25(5), 543-558.'
+    url: 'https://doi.org/10.1080/10615806.2011.608842'
 ---
 
 ## ¿Qué es la ansiedad social y por qué me afecta?
@@ -19,11 +30,11 @@ Si sientes que el corazón se te acelera antes de una reunión de trabajo, o evi
 
 ## 5 técnicas clave para gestionar la ansiedad social
 
-La terapia cognitivo-conductual (TCC) y otras **técnicas de psicología** han demostrado ser muy efectivas. Aplicar estas técnicas te ayudará a desafiar tus patrones de pensamiento y a reducir tu **miedo social**.
+La terapia cognitivo-conductual (TCC) diseñada para la ansiedad social es el tratamiento psicológico con más respaldo científico. Las **técnicas de psicología** que siguen se inspiran en ella y pueden ayudarte a cuestionar tus patrones de pensamiento y a reducir tu **miedo social**.
 
 ### 1. Identifica y desafía tus pensamientos automáticos (TCC)
 
-La ansiedad social se alimenta de pensamientos irracionales ("Voy a decir algo estúpido", "Todos me están mirando").
+La ansiedad social se alimenta de pensamientos automáticos negativos ("Voy a decir algo estúpido", "Todos me están mirando").
 
 * **Pregúntate:** ¿Qué evidencia tengo de que esto es verdad? ¿Cuál es la peor y la mejor cosa que podría pasar?
 * **Reemplaza:** Cambia el pensamiento catastrófico por uno más realista: "Es normal sentirse nervioso, pero puedo manejar esta conversación."
@@ -32,11 +43,11 @@ La ansiedad social se alimenta de pensamientos irracionales ("Voy a decir algo e
 
 Cuando la ansiedad es alta, tendemos a centrarnos en nuestras sensaciones físicas (manos sudorosas, voz temblorosa), lo que solo intensifica el problema.
 
-* **Acción:** Traslada intencionalmente tu atención hacia el entorno: escucha activamente a la otra persona, observa el color de la pared, concéntrate en la tarea que estás realizando. Esto interrumpe el ciclo de preocupación interna.
+* **Acción:** Traslada intencionalmente tu atención hacia fuera: escucha activamente a la otra persona, fíjate en su expresión y en lo que cuenta, concéntrate en la tarea que estás realizando. Esto interrumpe el ciclo de preocupación interna.
 
 ### 3. Exposición gradual y planificada
 
-Evitar las situaciones sociales refuerza el miedo. La exposición gradual es la base de la **terapia para la ansiedad social**.
+Evitar las situaciones sociales refuerza el miedo. La exposición gradual es uno de los pilares de la **terapia para la ansiedad social**.
 
 | Nivel de Ansiedad | Situación (Ejemplos) |
 | :--- | :--- |
@@ -48,7 +59,7 @@ Comienza por las situaciones que te generan poca **ansiedad** y avanza lentament
 
 ### 4. Practica el *mindfulness* (atención plena)
 
-El *mindfulness* te ayuda a anclarte en el momento presente, reduciendo la preocupación por juicios pasados o futuros.
+El *mindfulness* puede ser un complemento útil para algunas personas: te ayuda a anclarte en el momento presente y a no quedarte atrapado en la preocupación por lo que pasó o lo que pueda pasar. No sustituye al tratamiento específico para la ansiedad social.
 
 * **Ejercicio:** Dedica 5 minutos al día a observar tu respiración. Cuando la ansiedad aparezca en una situación social, haz una pausa de un segundo para notar tus pies en el suelo.
 
