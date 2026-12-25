@@ -19,10 +19,10 @@ import { contactHref, ctaLabel, email, services } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 import { serviceSchema } from "../../lib/schema";
 
-const title = "Terapia de pareja en Pamplona y online | Inala Psicoterapia";
+const title = "Terapia de pareja en Pamplona | Psicóloga con formación especializada";
 
 const description =
-	"Terapia de pareja en Pamplona y online, sin tomar partido: comunicación, distanciamiento, infidelidad, crianza y separación. Sesiones de 60 minutos.";
+	"Psicóloga con formación especializada en terapia de pareja, en Pamplona y online: comunicación, distanciamiento, infidelidad, crianza y separación.";
 
 const sessionFeatures = [
 	{
@@ -103,6 +103,11 @@ const couple = services.find((item) => item.href === "/servicios/terapia-de-pare
 if (!couple) throw new Error("Missing service: Terapia de Pareja");
 
 const faqs = [
+	{
+		question: "¿Cuándo se recomienda ir a terapia de pareja?",
+		answer:
+			"No hace falta esperar a estar al límite. Se recomienda cuando las discusiones se repiten siempre por lo mismo, cuando cualquier conversación acaba en reproches o en silencio, cuando sentís distancia emocional o sexual, tras una ruptura de confianza como una infidelidad, en etapas de cambio que remueven la relación (la llegada de un hijo, un duelo, una mudanza) o cuando estáis valorando separaros y queréis decidirlo con claridad. Si en la relación hay violencia, miedo o control, la terapia de pareja conjunta no es lo indicado: lo primero es la seguridad.",
+	},
 	{
 		question: "¿Cuánto cuesta la terapia de pareja en Pamplona?",
 		answer: `Cada sesión de terapia de pareja dura ${couple.duration} y cuesta <strong>${couple.price}</strong>, tanto en la consulta de Pamplona como online por videollamada. Pagáis cada sesión por separado, sin cuotas ni permanencias.`,
