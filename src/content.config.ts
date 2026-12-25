@@ -23,6 +23,17 @@ const blog = defineCollection({
 			services: z.array(z.string()).default([]),
 			/** Posts on the same topic, linked at the end so they don't compete blindly. */
 			related: z.array(reference("blog")).default([]),
+			/** Sources behind the post's clinical claims, shown as «Referencias» after the text. */
+			references: z
+				.array(
+					z.object({
+						/** Full citation as it should read, in APA style. */
+						citation: z.string(),
+						/** Where the reader can open it: DOI link, PubMed or the guideline page. */
+						url: z.url().optional(),
+					}),
+				)
+				.default([]),
 		}),
 });
 
