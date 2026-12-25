@@ -35,8 +35,8 @@ export const licenseRegistryUrl =
 // Navarra register of health centres (Resolución 857/2025, Dirección General
 // de Salud). The resolution allows publishing its data.
 export const healthCenterRegistry = "C03912";
-export const address = "Calle María Lacunza 6, portal 4, local 4.1";
-export const addressCity = "31011 Pamplona, España";
+export const address = "Calle María Lacunza, 6, portal 4 local 4";
+export const addressCity = "31006 Pamplona, España";
 export const addressCenter = "Centro Yssana";
 export const whatsappNumber = "+34 623 050 773";
 export const whatsappUrl = "https://wa.me/34623050773";
@@ -45,7 +45,7 @@ export const phoneHref = `tel:${whatsappNumber.replaceAll(" ", "")}`;
 // plain (no centre name), as in the health authorisation.
 export const postalAddress = {
 	streetAddress: address,
-	postalCode: "31011",
+	postalCode: "31006",
 	addressLocality: "Pamplona",
 	addressCountry: "ES",
 };

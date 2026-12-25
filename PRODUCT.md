@@ -30,7 +30,7 @@ Approach: integrative and evidence-based, with a trusting, non-judgemental relat
 
 ## Operating Context
 
-- In-person sessions at Centro Yssana, C/ María Lacunza 6, portal 4, 31011 Pamplona. Online sessions by video call, available for every service: online is a modality, not a separate service.
+- In-person sessions at Centro Yssana, Calle María Lacunza, 6, portal 4 local 4, 31006 Pamplona. Online sessions by video call, available for every service: online is a modality, not a separate service.
 - Contact: a form (it opens the visitor's email app; it does not send anything by itself), WhatsApp (+34 623 050 773), email (hola@inala.es) and Instagram (@inala_psicoterapia).
 - Main action everywhere: «Solicitar primera cita». It is a request, not a booking: María replies to agree on day, time and modality.
 - There is a blog with articles on anxiety, burnout, couples therapy and similar topics (`src/content/blog/`).
