@@ -4,6 +4,24 @@
 	"buildCommand": "bun run build",
 	"redirects": [
 		{
+			"source": "/(.*\\.[^/]+)",
+			"has": [{ "type": "host", "value": "www.inala.es" }],
+			"destination": "https://inala.es/$1",
+			"statusCode": 308
+		},
+		{
+			"source": "/(.*[^/])",
+			"has": [{ "type": "host", "value": "www.inala.es" }],
+			"destination": "https://inala.es/$1/",
+			"statusCode": 308
+		},
+		{
+			"source": "/(.*)",
+			"has": [{ "type": "host", "value": "www.inala.es" }],
+			"destination": "https://inala.es/$1",
+			"statusCode": 308
+		},
+		{
 			"source": "/servicios/psicologia-parental",
 			"destination": "/servicios/psicologia-perinatal/",
 			"statusCode": 301
