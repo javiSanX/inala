@@ -6,6 +6,7 @@ import PageHero from "../../components/PageHero.astro";
 import RelatedPosts from "../../components/RelatedPosts.astro";
 import Button from "../../components/ui/Button.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
+import FactList from "../../components/ui/FactList.astro";
 import Faq from "../../components/ui/Faq.astro";
 import Icon from "../../components/ui/Icon.astro";
 import type { IconName } from "../../components/ui/icons";
@@ -13,6 +14,8 @@ import Note from "../../components/ui/Note.astro";
 import Section from "../../components/ui/Section.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import {
+	address,
+	addressCenter,
 	childLink,
 	contactHref,
 	ctaLabel,
@@ -25,7 +28,7 @@ import { serviceSchema } from "../../lib/schema";
 const title = "Psicóloga infantil y de adolescentes en Pamplona | Inala";
 
 const description =
-	"Psicología infantil y para adolescentes en Pamplona: con los más pequeños, a través del juego y contando con los padres. Sesiones de 60 minutos.";
+	"Psicología infantil y para adolescentes en Pamplona y online: con los más pequeños, a través del juego y contando con los padres. Sesiones de 60 minutos.";
 
 // Sessions with children and teenagers are individual therapy: same price and
 // length, taken from `services` (site.ts).
@@ -33,6 +36,26 @@ const individual = services.find(
 	(item) => item.href === "/servicios/terapia-individual/",
 );
 if (!individual) throw new Error("Missing service: Terapia Individual");
+
+// Key facts under the hero: ages, place, length and price. Place and session
+// terms are the same as individual therapy.
+const facts = [
+	{
+		icon: "child_care",
+		title: "Todas las edades",
+		subtitle: "Niños y adolescentes",
+	},
+	{
+		icon: "location_on",
+		title: "Pamplona y online",
+		subtitle: `${addressCenter} o por videollamada`,
+	},
+	{
+		icon: "schedule",
+		title: `Sesiones de ${individual.duration}`,
+		subtitle: `${individual.price} por sesión`,
+	},
+];
 
 // How María works with minors, as the individual therapy page already states it.
 const approach: { icon: IconName; title: string; text: string }[] = [
@@ -88,6 +111,11 @@ const topics: { icon: IconName; title: string; text: string }[] = [
 
 const faqs = [
 	{
+		question: "¿A partir de qué edad atiendes?",
+		answer:
+			"Atiendo a niños de todas las edades y a adolescentes. Adapto las sesiones a cada etapa: con los más pequeños, a través del juego y contando con los padres con los adolescentes, desde un espacio propio y sin juicios.",
+	},
+	{
 		question: "¿Cómo es la primera sesión?",
 		answer:
 			"La primera entrevista suele hacerse solo con los padres o tutores legales, sin el menor, para que podáis contarme con libertad el motivo de consulta, la situación familiar o escolar y los antecedentes importantes. En las sesiones siguientes empiezo a trabajar directamente con el menor o propongo sesiones mixtas, según su edad y lo que necesite.",
@@ -95,6 +123,10 @@ const faqs = [
 	{
 		question: "¿Cuánto cuesta y cuánto dura cada sesión?",
 		answer: `Cada sesión dura ${individual.duration} y cuesta <strong>${individual.price}</strong>, igual que la terapia individual.`,
+	},
+	{
+		question: "¿Dónde son las sesiones?",
+		answer: `En mi consulta del ${addressCenter} (${address}, Pamplona) o por videollamada, igual que la terapia individual. También podéis combinar ambas modalidades.`,
 	},
 	{
 		question: "¿Participan los padres en el proceso?",
@@ -124,6 +156,7 @@ const schema = [
 				<span>{ctaLabel}</span>
 			</Button>
 		</div>
+		<FactList facts={facts} class="mt-4" />
 	</PageHero>
 
 	<!-- Cómo trabajo -->
